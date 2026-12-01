@@ -3,7 +3,6 @@ title: Modelim 0,994 aldı ve hiçbir şeyi tahmin etmiyordu
 description: Bir nakit açığı sınıflandırıcısı k-katlı çapraz doğrulamada neredeyse kusursuz görünüyordu. İleriye dönük (walk-forward) değerlendirme, modelin sadece bugünkü bakiyeyi bir eşikle karşılaştırdığını gösterdi. Neyi değiştirdim, şimdi neyi raporluyorum.
 date: 2026-12-01
 tags: [ff, machine-learning, evaluation]
-draft: true
 ---
 
 FF, küçük işletmeleri nakitleri tükenmeden önce uyarmak için yaptığım bir araç. Şirketin kendi dışa aktarımlarını okuyor — nakit akışları, alacaklar, borçlar, sabit yükümlülükler —, günlük bakiyeyi yeniden kuruyor ve her gün için tek bir soru soruyor: *Önümüzdeki 30 gün içinde bakiye güvenlik tamponunun altına düşecek mi?*

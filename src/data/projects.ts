@@ -244,9 +244,9 @@ export const projects: Project[] = [
       owner: 'Çağrı Anıl Okumuş',
       source: 'https://github.com/cagrianilokumus/squadreader',
       role: {
-        en: 'Project by Çağrı Anıl Okumuş. My part: Windows support, built with his permission.',
-        de: 'Projekt von Çağrı Anıl Okumuş. Mein Teil: die Windows-Unterstützung, mit seiner Erlaubnis.',
-        tr: 'Proje Çağrı Anıl Okumuş’un. Benim payım: Windows desteği, onun izniyle geliştirdim.',
+        en: 'Project by Çağrı Anıl Okumuş. My part: Windows support. It runs on our own game server; it is not merged into the main project yet.',
+        de: 'Projekt von Çağrı Anıl Okumuş. Mein Teil: die Windows-Unterstützung. Sie läuft auf unserem eigenen Gameserver, ist aber noch nicht ins Hauptprojekt übernommen.',
+        tr: 'Proje Çağrı Anıl Okumuş’un. Benim payım: Windows desteği. Kendi oyun sunucumuzda kullanılıyor; ana projeye henüz birleştirilmedi.',
       },
     },
     shots: [

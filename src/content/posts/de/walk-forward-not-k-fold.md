@@ -3,7 +3,6 @@ title: Mein Modell kam auf 0,994 und hat nichts vorhergesagt
 description: Ein Klassifikator für Liquiditätsengpässe sah mit k-facher Kreuzvalidierung fast perfekt aus. Die Walk-forward-Auswertung zeigte, dass er nur den heutigen Kontostand mit einer Schwelle verglich. Was ich geändert habe und was ich heute berichte.
 date: 2026-12-01
 tags: [ff, machine-learning, evaluation]
-draft: true
 ---
 
 FF ist ein Werkzeug, das kleine Unternehmen warnen soll, bevor ihnen das Geld ausgeht. Es liest die eigenen Exporte eines Unternehmens – Zahlungsströme, Forderungen, Verbindlichkeiten, feste Verpflichtungen –, baut daraus den täglichen Kontostand nach und stellt für jeden Tag eine Frage: *Fällt der Saldo in den nächsten 30 Tagen unter einen Sicherheitspuffer?*

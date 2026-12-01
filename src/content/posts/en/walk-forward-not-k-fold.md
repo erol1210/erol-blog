@@ -3,7 +3,6 @@ title: My model scored 0.994 and was not forecasting anything
 description: A cash-shortfall classifier looked almost perfect under k-fold cross-validation. Walk-forward evaluation showed it was comparing today’s balance to a threshold. What changed, and what I report now.
 date: 2026-12-01
 tags: [ff, machine-learning, evaluation]
-draft: true
 ---
 
 FF is a tool I built to warn small businesses before they run short of cash. It reads a company’s own exports — cash flows, receivables, payables, fixed obligations — rebuilds the daily balance, and asks one question for every day: *will the balance drop below a safety buffer within the next 30 days?*
