@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Fingerprint from '../components/Fingerprint.astro';
 import Gallery from '../components/Gallery.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { projects } from '../data/projects';
+import { projects, techIndex, techOf } from '../data/projects';
 import { LANGS, langPath, t, type Lang } from '../i18n';
 
 interface Props {
@@ -12,6 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const s = t(lang);
 const alternates = Object.fromEntries(LANGS.map((l) => [l, langPath(l, 'work')]));
+const techs = techIndex(projects);
 ---
 
 <Base lang={lang} title={s.workTitle} description={s.workIntro} nav="work" alternates={alternates}>
@@ -22,13 +23,28 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, langPath(l, 'work')])
       <div><dt><span class="tag real">{s.provReal}</span></dt><dd>{s.provRealNote}</dd></div>
       <div><dt><span class="tag mock">{s.provMock}</span></dt><dd>{s.provMockNote}</dd></div>
     </dl>
+    <nav class="techs" id="techs" aria-labelledby="techs-h" hidden>
+      <p id="techs-h" class="label">{s.techFilter}</p>
+      <ul role="list">
+        <li><button type="button" data-tech="" aria-pressed="true">{s.techAll} <span>{projects.length}</span></button></li>
+        {techs.map(({ tech, count }) => (
+          <li class:list={{ rare: count === 1 }}>
+            <button type="button" data-tech={tech} aria-pressed="false">{tech} <span>{count}</span></button>
+          </li>
+        ))}
+        <li class="more-li">
+          <button type="button" class="more" aria-expanded="false">{s.techMore} <span>{techs.filter((x) => x.count === 1).length}</span></button>
+        </li>
+      </ul>
+      <p class="shown label" aria-live="polite" data-template={s.techShown}></p>
+    </nav>
   </header>
 
   <ol class="projects wrap" role="list">
     {projects.map((p, i) => {
       const phoneOnly = p.shots.every((x) => x.frame === 'phone');
       return (
-        <li class:list={['project', { flip: i % 2 === 1, 'phone-only': phoneOnly }]} id={p.id}>
+        <li class:list={['project', { flip: i % 2 === 1, 'phone-only': phoneOnly }]} id={p.id} data-tech={techOf(p).join('|')}>
           <div class="media">
             <Gallery shots={p.shots} name={p.name} lang={lang} eager={i === 0} />
           </div>
@@ -37,8 +53,13 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, langPath(l, 'work')])
             <h2>{p.name}</h2>
             <p class="stack label">{p.stack}</p>
             <p class="what">{p.text[lang]}</p>
+            {p.contribution && <p class="by">{p.contribution.role[lang]}</p>}
             <p class="meta">
+              {p.contribution && <span class="tag label contrib">{s.contrib}</span>}
               <span class:list={['tag label', p.kind]}>{p.kind === 'real' ? s.provReal : s.provMock}</span>
+              {p.contribution && (
+                <a class="label" href={p.contribution.source}>{s.sourceCode} ↗</a>
+              )}
               {p.demo && (
                 <span class="demo">
                   <a class="label" href={p.demo}>{s.liveDemo} ↗</a>
@@ -53,6 +74,53 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, langPath(l, 'work')])
   </ol>
   <Lightbox lang={lang} />
 </Base>
+
+<script>
+  // Technology filter. Without JS the bar stays hidden and every project shows.
+  const nav = document.querySelector<HTMLElement>('#techs');
+  const items = [...document.querySelectorAll<HTMLElement>('.project')];
+  const buttons = [...(nav?.querySelectorAll<HTMLButtonElement>('button[data-tech]') ?? [])];
+  const shown = nav?.querySelector<HTMLElement>('.shown');
+
+  function apply(tech: string, push: boolean) {
+    if (tech && !buttons.some((b) => b.dataset.tech === tech)) tech = '';
+    let n = 0;
+    for (const li of items) {
+      const on = !tech || (li.dataset.tech ?? '').split('|').includes(tech);
+      li.hidden = !on;
+      // keep the left/right rhythm among the projects that are still visible
+      if (on) li.classList.toggle('flip', n++ % 2 === 1);
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String((b.dataset.tech ?? '') === tech));
+    if (shown) shown.textContent = tech ? (shown.dataset.template ?? '').replace('{n}', String(n)).replace('{tech}', tech) : '';
+    if (push) {
+      const url = new URL(location.href);
+      if (tech) url.searchParams.set('tech', tech);
+      else url.searchParams.delete('tech');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  const more = nav?.querySelector<HTMLButtonElement>('.more');
+  function expand() {
+    nav?.classList.add('open');
+    more?.setAttribute('aria-expanded', 'true');
+  }
+
+  if (nav) {
+    nav.hidden = false;
+    for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.tech ?? '', true));
+    more?.addEventListener('click', () => {
+      expand();
+      nav.querySelector<HTMLButtonElement>('.rare button')?.focus();
+    });
+    const initial = new URLSearchParams(location.search).get('tech');
+    if (initial) {
+      if (buttons.some((b) => b.dataset.tech === initial && b.closest('.rare'))) expand();
+      apply(initial, false);
+    }
+  }
+</script>
 
 <style>
   .intro {
@@ -108,6 +176,79 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, langPath(l, 'work')])
   }
   .tag.mock {
     color: var(--pen);
+  }
+  .tag.contrib {
+    color: var(--graphite);
+  }
+  .by {
+    margin: 12px 0 0;
+    font-style: italic;
+    color: var(--graphite);
+    line-height: 1.5;
+  }
+
+  .techs {
+    margin: 36px 0 0;
+  }
+  .techs > .label {
+    margin: 0 0 10px;
+  }
+  .techs:not(.open) .rare {
+    display: none;
+  }
+  .techs.open .more-li {
+    display: none;
+  }
+  .techs .more {
+    border-style: dashed;
+  }
+  .techs ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .techs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-family: var(--f-mono);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .techs button span {
+    color: var(--graphite);
+  }
+  .techs button:hover {
+    border-color: var(--pen);
+    color: var(--pen);
+  }
+  .techs button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .techs button[aria-pressed='true'] span {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .shown {
+    min-height: 1.6em;
+    margin: 12px 0 0;
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+  .project[hidden] {
+    display: none;
   }
 
   .projects {

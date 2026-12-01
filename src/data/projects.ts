@@ -33,6 +33,10 @@ import qr1 from '../assets/work/qr-1.png';
 import qr2 from '../assets/work/qr-2.png';
 import qr3 from '../assets/work/qr-3.png';
 import qr4 from '../assets/work/qr-4.png';
+import qr5 from '../assets/work/qr-5.png';
+import pdf1 from '../assets/work/pdf-1.png';
+import pdf2 from '../assets/work/pdf-2.png';
+import sqreader1 from '../assets/work/sqreader-1.png';
 
 /**
  * How a picture was made — shown next to every project so nobody mistakes it for live data.
@@ -51,14 +55,44 @@ export interface Shot {
   alt: Record<Lang, string>;
 }
 
+/** Someone else's project that I contributed to. */
+export interface Contribution {
+  owner: string;
+  /** Public source code of the project. */
+  source: string;
+  /** What my part was. */
+  role: Record<Lang, string>;
+}
+
 export interface Project {
   id: string;
   name: string;
+  /** Technologies, separated by " · ". Also feeds the technology filter on the Work page. */
   stack: string;
   kind: Provenance;
   demo?: string;
+  contribution?: Contribution;
   shots: Shot[];
   text: Record<Lang, string>;
+}
+
+/** A framework implies its language, so filtering by Python also finds the Flask and FastAPI apps. */
+const IMPLIES: Record<string, string> = { Flask: 'Python', FastAPI: 'Python', Textual: 'Python' };
+
+/** The technologies of a project: its stack in order, plus the languages its frameworks imply. */
+export function techOf(p: Pick<Project, 'stack'>): string[] {
+  const listed = p.stack.split('·').map((x) => x.trim()).filter(Boolean);
+  const implied = listed.map((x) => IMPLIES[x]).filter((x): x is string => !!x && !listed.includes(x));
+  return [...new Set([...listed, ...implied])];
+}
+
+/** Every technology used, with how many projects use it: most used first, then A–Z. */
+export function techIndex(list: Project[] = projects): { tech: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const p of list) for (const x of techOf(p)) counts.set(x, (counts.get(x) ?? 0) + 1);
+  return [...counts]
+    .map(([tech, count]) => ({ tech, count }))
+    .sort((a, b) => b.count - a.count || a.tech.localeCompare(b.tech, 'en'));
 }
 
 const s = (src: ImageMetadata, frame: Frame, chrome: string | undefined, en: string, de: string, tr: string): Shot => ({
@@ -158,7 +192,7 @@ export const projects: Project[] = [
   {
     id: 'heimdall',
     name: 'Heimdall',
-    stack: 'Node · React · SquadJS',
+    stack: 'TypeScript · Node · React · SquadJS',
     kind: 'real',
     shots: [
       s(heimdall1, 'browser', 'panel.example.com/#overview',
@@ -202,9 +236,35 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'sqreader-windows',
+    name: 'sqreader — Windows support',
+    stack: 'Python · Win32 API · PowerShell',
+    kind: 'mock',
+    contribution: {
+      owner: 'Çağrı Anıl Okumuş',
+      source: 'https://github.com/cagrianilokumus/squadreader',
+      role: {
+        en: 'Project by Çağrı Anıl Okumuş. My part: Windows support, built with his permission.',
+        de: 'Projekt von Çağrı Anıl Okumuş. Mein Teil: die Windows-Unterstützung, mit seiner Erlaubnis.',
+        tr: 'Proje Çağrı Anıl Okumuş’un. Benim payım: Windows desteği, onun izniyle geliştirdim.',
+      },
+    },
+    shots: [
+      s(sqreader1, 'window', 'PowerShell',
+        'The diagnose report on a Windows game server: no administrator rights, no debug privilege, the right server found among several, the game’s object tables located and one live snapshot read.',
+        'Der Diagnosebericht auf einem Windows-Gameserver: keine Adminrechte, kein Debug-Privileg, der richtige von mehreren Servern gefunden, die Objekttabellen des Spiels lokalisiert und ein Live-Snapshot gelesen.',
+        'Windows oyun sunucusunda tanı raporu: yönetici yetkisi yok, debug ayrıcalığı yok, birkaç sunucu arasından doğrusu bulunmuş, oyunun nesne tabloları bulunmuş ve canlı bir anlık görüntü okunmuş.'),
+    ],
+    text: {
+      en: 'sqreader records Squad matches by reading the server’s memory, read-only, and turns them into browser replays and player stats. It ran on Linux only. I ported it to Windows: reading process memory through the Win32 API, finding Unreal Engine’s tables in a PE image, following a log the server rotates, a self-contained package and a one-report diagnose command.',
+      de: 'sqreader zeichnet Squad-Matches auf, indem es den Speicher des Servers liest – nur lesend – und macht daraus Replays im Browser und Spielerstatistiken. Es lief nur unter Linux. Ich habe es auf Windows portiert: Prozessspeicher über die Win32-API lesen, die Tabellen der Unreal Engine in einem PE-Image finden, einem vom Server rotierten Log folgen, ein eigenständiges Paket und ein Diagnosebefehl mit einem einzigen Bericht.',
+      tr: 'sqreader, Squad sunucusunun belleğini yalnızca okuyarak maçları kaydediyor; bunlardan tarayıcıda izlenen tekrarlar ve oyuncu istatistikleri çıkarıyor. Sadece Linux’ta çalışıyordu. Windows’a ben taşıdım: süreç belleğini Win32 API ile okumak, Unreal Engine tablolarını PE imajında bulmak, sunucunun döndürdüğü log dosyasını takip etmek, kendi kendine yeten bir paket ve tek raporluk bir tanı komutu.',
+    },
+  },
+  {
     id: 'ff',
     name: 'FF — Financial Forecasting',
-    stack: 'FastAPI · PostgreSQL · scikit-learn · React',
+    stack: 'FastAPI · PostgreSQL · scikit-learn · React · Docker',
     kind: 'real',
     shots: [
       s(ff1, 'browser', 'localhost:5173/companies/…',
@@ -228,6 +288,27 @@ export const projects: Project[] = [
       en: 'Liquidity-gap forecasting for small businesses: financial CSVs go into PostgreSQL, a classifier predicts cash shortfalls, a React UI explains why.',
       de: 'Liquiditätsprognose für KMU: Finanz-CSVs landen in PostgreSQL, ein Klassifikator sagt Engpässe voraus, eine React-Oberfläche erklärt warum.',
       tr: 'KOBİ’ler için nakit açığı tahmini: finansal CSV’ler PostgreSQL’e girer, bir sınıflandırıcı nakit sıkışmasını öngörür, React arayüzü nedenini açıklar.',
+    },
+  },
+  {
+    id: 'pdf-translator',
+    name: 'PDF Translator',
+    stack: 'Python · PyMuPDF · MarianMT · Tesseract',
+    kind: 'real',
+    shots: [
+      s(pdf1, 'bare', undefined,
+        'An invented Turkish activity report and the English PDF the tool made from it: header, colours, table and signature stay where they were.',
+        'Ein erfundener türkischer Tätigkeitsbericht und das englische PDF, das das Tool daraus macht: Kopfzeile, Farben, Tabelle und Unterschrift bleiben, wo sie waren.',
+        'Uydurma bir Türkçe faaliyet belgesi ve aracın ondan ürettiği İngilizce PDF: başlık, renkler, tablo ve imza yerinde kalıyor.'),
+      s(pdf2, 'window', 'PowerShell',
+        'The same run in the terminal: font lookup, block and table extraction, translation, then the PDF and an editable Word file.',
+        'Derselbe Lauf im Terminal: Schriftsuche, Block- und Tabellenerkennung, Übersetzung, dann das PDF und eine bearbeitbare Word-Datei.',
+        'Aynı çalıştırma terminalde: font arama, blok ve tablo çıkarımı, çeviri, ardından PDF ve düzenlenebilir bir Word dosyası.'),
+    ],
+    text: {
+      en: 'Translates PDFs on your own machine and keeps the layout: text is replaced in place on the vector page, tables also go into an editable Word file, scanned pages go through OCR. Any language pair with an open translation model, whole folders at once, on the GPU if there is one.',
+      de: 'Übersetzt PDFs auf dem eigenen Rechner und behält das Layout: Der Text wird auf der Vektorseite an Ort und Stelle ersetzt, Tabellen landen zusätzlich in einer bearbeitbaren Word-Datei, gescannte Seiten laufen durch OCR. Jedes Sprachpaar mit offenem Übersetzungsmodell, ganze Ordner auf einmal, auf der GPU, wenn vorhanden.',
+      tr: 'PDF’leri kendi bilgisayarında, düzeni koruyarak çevirir: metin vektörel sayfada yerinde değiştirilir, tablolar ayrıca düzenlenebilir bir Word dosyasına aktarılır, taranmış sayfalar OCR’dan geçer. Açık çeviri modeli olan her dil çifti, tek seferde bütün klasörler, varsa GPU’da.',
     },
   },
   {
@@ -291,30 +372,34 @@ export const projects: Project[] = [
   {
     id: 'qr-yoklama',
     name: 'QR Yoklama',
-    stack: 'Flask · Supabase',
+    stack: 'Flask · Supabase · Flask-Babel · pytest',
     kind: 'real',
     shots: [
-      s(qr1, 'browser', 'localhost/ogretmen/yoklama',
-        'Teacher view, course management: create a course, list the courses you teach.',
-        'Lehreransicht, Kursverwaltung: Kurs anlegen, eigene Kurse auflisten.',
-        'Öğretmen ekranı, ders yönetimi: ders oluştur, verdiğin dersleri listele.'),
+      s(qr1, 'browser', 'localhost/ogretmen/qr_olustur',
+        'The lesson’s QR code with a countdown bar: a new code every 20 seconds, each valid for a minute, so a photo sent to a friend soon stops working.',
+        'QR-Code der Stunde mit Countdown-Balken: alle 20 Sekunden ein neuer Code, jeder eine Minute gültig – ein weitergeschicktes Foto hilft also nicht lange.',
+        'Dersin QR kodu ve geri sayım çubuğu: her 20 saniyede yeni kod, her biri bir dakika geçerli; arkadaşa atılan fotoğraf kısa sürede işe yaramaz.'),
       s(qr2, 'browser', 'localhost/ogretmen/yoklama',
-        'Attendance for one lesson: who came, who was absent, who was excused.',
-        'Anwesenheit einer Stunde: wer da war, wer fehlte, wer entschuldigt war.',
-        'Bir dersin yoklaması: kim geldi, kim gelmedi, kim izinli.'),
-      s(qr3, 'browser', 'localhost/ogretmen/qr_olustur',
-        'The QR code for a lesson date, ready for full screen on the projector.',
-        'QR-Code für einen Stundentermin, bereit für den Vollbildmodus am Beamer.',
-        'Ders tarihi için QR kod; projeksiyonda tam ekran için hazır.'),
-      s(qr4, 'browser', 'localhost/',
-        'Sign-in with a student / academic switch.',
-        'Anmeldung mit Umschalter Studierende / Lehrende.',
-        'Öğrenci / akademisyen seçimli giriş ekranı.'),
+        'Attendance history of one course: present, excused and absent per lesson, with details, corrections and Excel export.',
+        'Anwesenheitsverlauf eines Kurses: anwesend, entschuldigt und abwesend je Stunde, mit Details, Korrektur und Excel-Export.',
+        'Bir dersin yoklama geçmişi: her oturumda gelen, izinli ve gelmeyen; detay, düzeltme ve Excel çıktısı.'),
+      s(qr3, 'browser', 'localhost/course/1',
+        'Course detail: who scanned in today, and a manual attendance form the teacher can correct.',
+        'Kursdetail: wer sich heute per QR angemeldet hat, und ein Formular, mit dem die Lehrkraft nachträglich korrigiert.',
+        'Ders detayı: bugün QR ile kimin katıldığı ve öğretmenin sonradan düzeltebildiği elle yoklama formu.'),
+      s(qr4, 'browser', 'localhost/ogrenci/yoklama',
+        'Student view: enrolled courses, each with an attendance strip and rate.',
+        'Studierendenansicht: belegte Kurse, jeweils mit Anwesenheitsleiste und Quote.',
+        'Öğrenci ekranı: kayıtlı dersler, her birinde katılım şeridi ve oranı.'),
+      s(qr5, 'browser', 'localhost/',
+        'Sign-in with a student / academic switch and a TR | EN language toggle.',
+        'Anmeldung mit Umschalter Studierende / Lehrende und TR | EN-Sprachwahl.',
+        'Öğrenci / akademisyen seçimli giriş ekranı, TR | EN dil seçici.'),
     ],
     text: {
-      en: 'Graduation project: classroom attendance by QR code. The teacher shows a code, students scan it with their school number, the list fills itself.',
-      de: 'Abschlussprojekt: Anwesenheit per QR-Code. Die Lehrkraft zeigt einen Code, Studierende scannen ihn mit ihrer Matrikelnummer, die Liste füllt sich selbst.',
-      tr: 'Bitirme projesi: QR kodla derste yoklama. Öğretmen kodu gösterir, öğrenciler okul numarasıyla okutur, liste kendiliğinden dolar.',
+      en: 'Graduation project, later rewritten: classroom attendance by QR code. The teacher shows a short-lived code, students scan it with their phone, the list fills itself. Excel import and export, Turkish and English, covered by tests.',
+      de: 'Abschlussprojekt, später neu geschrieben: Anwesenheit per QR-Code. Die Lehrkraft zeigt einen kurzlebigen Code, Studierende scannen ihn mit dem Handy, die Liste füllt sich selbst. Excel-Import und -Export, Türkisch und Englisch, mit Tests abgesichert.',
+      tr: 'Bitirme projesi, sonradan baştan yazıldı: QR kodla derste yoklama. Öğretmen kısa ömürlü bir kod gösterir, öğrenciler telefonla okutur, liste kendiliğinden dolar. Excel’den içe ve dışa aktarma, Türkçe ve İngilizce, testlerle güvence altında.',
     },
   },
 ];

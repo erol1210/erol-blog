@@ -73,6 +73,9 @@ const tel = SITE.phone.replace(/\s+/g, '');
                   <ul>
                     {j.bullets.map((b) => <li>{b}</li>)}
                   </ul>
+                  {'work' in j && j.work && (
+                    <p class="label more"><a href={langPath(lang, 'work')}>{s.seeAllWork} →</a></p>
+                  )}
                 </div>
               </li>
             ))}
@@ -119,12 +122,33 @@ const tel = SITE.phone.replace(/\s+/g, '');
             <div><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
+        <p class="skills-note">{s.cvSkillsNote}</p>
+        <p class="label skills-link"><a href={`${langPath(lang, 'work')}#techs`}>{s.cvSkillsLink} →</a></p>
       </section>
     </aside>
   </div>
 </Base>
 
 <style>
+  .more {
+    margin: 10px 0 0;
+  }
+  .more a,
+  .skills-link a {
+    color: var(--cobalt);
+  }
+  .skills-note {
+    margin: 16px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  .skills-link {
+    margin: 10px 0 0;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+  }
   .intro {
     padding-block: clamp(40px, 6vw, 80px) 0;
   }

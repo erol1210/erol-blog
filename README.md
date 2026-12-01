@@ -49,11 +49,22 @@ No image on this site shows real people, real servers or real customer data.
   - FF: the real React build, with its API answered by an invented, internally consistent fixture set.
   - Treffy: the real Flutter UI built for web from a screenshot-only entry point whose repositories
     return in-memory sample data; it never talks to Supabase.
-  - QR Yoklama: the real Flask templates rendered with invented courses and students.
+  - QR Yoklama: the rewritten app run locally on the in-memory Supabase stand-in from its test suite
+    (`tests/fakes.py`), seeded with invented courses, students and attendance.
+  - PDF Translator: a real run on an invented Turkish document; the terminal shot is that run's own
+    log with the temporary folder shortened to `D:\demo`.
   - Toplu Mail: the real Textual app on an isolated copy with sample campaigns; nothing is sent.
   - Heimdall: the live panel, read-only, with every server name, player name, chat message and
     community figure replaced by invented values in the page before the screenshot.
-- **Mock · invented data**: the SquadJS plugins, redrawn as a terminal log.
+- **Mock · invented data**: the SquadJS plugins, redrawn as a terminal log; sqreader's `diagnose`
+  report in its real format, with every value made up.
+
+sqreader is Çağrı Anıl Okumuş's project; only its Windows support is mine. Projects like that carry a
+`contribution` block in `projects.ts` (owner, source link, my part) and are labelled as such.
+
+The Work page's technology filter is built from each project's `stack` string (split on ` · `);
+Flask, FastAPI and Textual also count as Python. Technologies used by a single project sit behind
+"More". The CV links to it instead of listing every tool.
 
 Each project shows its screenshots in a swipeable gallery; clicking one opens a full-screen viewer.
 
