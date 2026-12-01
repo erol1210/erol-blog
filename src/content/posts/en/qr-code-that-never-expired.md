@@ -3,7 +3,6 @@ title: The QR code in my graduation project never expired
 description: QR Yoklama put plain base64 JSON in its attendance code, with no signature and no expiry. The rewrite signs the code, lets it expire after a minute, and checks who owns every course.
 date: 2026-12-02
 tags: [qr-yoklama, security, flask]
-draft: true
 ---
 
 QR Yoklama takes classroom attendance with a QR code. The teacher picks a course and a date and puts a code on the projector. Students scan it with their phone, and the attendance list fills itself in. It was my graduation project. When I came back to it, I imported it unchanged and read it as if someone else had written it.

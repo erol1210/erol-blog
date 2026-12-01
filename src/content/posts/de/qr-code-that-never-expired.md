@@ -3,7 +3,6 @@ title: Der QR-Code in meinem Abschlussprojekt lief nie ab
 description: QR Yoklama steckte schlichtes Base64-JSON in den Anwesenheitscode, ohne Signatur und ohne Ablaufzeit. Die Neufassung signiert den Code, lässt ihn nach einer Minute ablaufen und prüft bei jedem Kurs, wem er gehört.
 date: 2026-12-02
 tags: [qr-yoklama, security, flask]
-draft: true
 ---
 
 QR Yoklama erfasst die Anwesenheit im Unterricht per QR-Code. Die Lehrkraft wählt Kurs und Datum und wirft den Code an den Beamer. Studierende scannen ihn mit dem Handy, und die Anwesenheitsliste füllt sich von selbst. Es war mein Abschlussprojekt. Als ich darauf zurückkam, habe ich es unverändert ins Repository übernommen und gelesen, als hätte es jemand anderes geschrieben.

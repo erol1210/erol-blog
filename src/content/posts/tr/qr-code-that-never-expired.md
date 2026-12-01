@@ -3,7 +3,6 @@ title: Bitirme projemdeki QR kodun süresi hiç dolmuyordu
 description: QR Yoklama, yoklama kodunun içine imzasız, süresiz, düz base64 JSON koyuyordu. Yeniden yazılan sürüm kodu imzalıyor, bir dakikada geçersiz kılıyor ve her dersin kime ait olduğunu kontrol ediyor.
 date: 2026-12-02
 tags: [qr-yoklama, security, flask]
-draft: true
 ---
 
 QR Yoklama, derste yoklamayı QR kodla alıyor. Öğretmen ders ve tarih seçiyor, kodu projeksiyona yansıtıyor. Öğrenciler telefonla okutuyor, yoklama listesi kendiliğinden doluyor. Bu benim bitirme projemdi. Projeye geri döndüğümde onu hiç değiştirmeden repoya aldım ve başkası yazmış gibi okudum.
