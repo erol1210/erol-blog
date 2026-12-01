@@ -3,6 +3,12 @@
     "h": { "summary": "SUMMARY", "experience": "EXPERIENCE", "volunteering": "VOLUNTEERING & MEMBERSHIPS", "education": "EDUCATION", "languages": "LANGUAGES", "skills": "TECHNICAL SKILLS" },
     "summary": "Management Information Systems graduate focused on software and business development. Hands-on experience building internal web systems with Flask and Supabase, completed a university-level research internship in Germany and worked across international project environments. Aims to combine technical skills with business processes and stakeholder communication.",
     "experience": [
+      { "title": "Independent projects", "org": "Self-directed", "dates": "2026 – present", "place": "", "work": true, "bullets": [
+        "FF: liquidity-gap forecasting for small businesses (FastAPI, PostgreSQL, scikit-learn, React), evaluated walk-forward and packaged with Docker.",
+        "PDF Translator: translates PDFs locally while keeping their layout, with OCR for scanned pages and GPU support.",
+        "QR Yoklama: rewrote the graduation project as a layered, tested Flask app in Turkish and English.",
+        "sqreader: built the Windows support for Çağrı Anıl Okumuş’s open-source Squad match recorder."
+      ] },
       { "title": "Junior System Developer (Office Assistant)", "org": "IPCEU", "dates": "Jun 2025 – Jan 2026", "place": "Ankara, Türkiye", "bullets": [
         "Completed the internal system project initiated during the internship and successfully deployed it company-wide.",
         "Finance Tracker App: Built with Flask & Supabase, the tool migrated expense tracking from manual processes to a digital platform, significantly reducing weekly reporting time.",
@@ -39,6 +45,12 @@
     "h": { "summary": "PROFIL", "experience": "BERUFSERFAHRUNG", "volunteering": "EHRENAMT & MITGLIEDSCHAFTEN", "education": "AUSBILDUNG", "languages": "SPRACHEN", "skills": "IT-KENNTNISSE" },
     "summary": "B.Sc. in Wirtschaftsinformatik mit Schwerpunkt auf Software- und Geschäftsentwicklung. Praktische Erfahrung in der Entwicklung interner Websysteme mit Flask und Supabase, ein Forschungspraktikum an einer Universität in Deutschland sowie Arbeit in internationalen Projektumfeldern. Ziel ist es, technische Kompetenz mit Geschäftsprozessen und der Kommunikation mit Stakeholdern zu verbinden.",
     "experience": [
+      { "title": "Eigene Projekte", "org": "Eigeninitiative", "dates": "2026 – heute", "place": "", "work": true, "bullets": [
+        "FF: Liquiditätsprognose für KMU (FastAPI, PostgreSQL, scikit-learn, React), walk-forward evaluiert und mit Docker paketiert.",
+        "PDF Translator: übersetzt PDFs lokal unter Erhalt des Layouts, mit OCR für gescannte Seiten und GPU-Unterstützung.",
+        "QR Yoklama: das Abschlussprojekt als geschichtete, getestete Flask-App auf Türkisch und Englisch neu geschrieben.",
+        "sqreader: die Windows-Unterstützung für den Open-Source-Squad-Match-Recorder von Çağrı Anıl Okumuş entwickelt."
+      ] },
       { "title": "Junior System Developer (Office Assistant)", "org": "IPCEU", "dates": "Juni 2025 – Jan. 2026", "place": "Ankara, Türkei", "bullets": [
         "Das im Praktikum begonnene interne Systemprojekt abgeschlossen und unternehmensweit eingeführt.",
         "Finance Tracker App: Mit Flask & Supabase entwickelt; überführte die Ausgabenerfassung von manuellen Abläufen auf eine digitale Plattform und verkürzte den wöchentlichen Berichtsaufwand deutlich.",
@@ -75,6 +87,12 @@
     "h": { "summary": "ÖZET", "experience": "DENEYİM", "volunteering": "GÖNÜLLÜ ÇALIŞMALAR & ÜYELİKLER", "education": "EĞİTİM", "languages": "DİLLER", "skills": "TEKNİK BECERİLER" },
     "summary": "Yönetim Bilişim Sistemleri alanında lisans derecesine sahip, yazılım geliştirme ve iş geliştirme odaklı bir profesyonel. Flask ve Supabase ile iç sistem geliştirme konusunda uygulamalı deneyime sahip, Almanya’da üniversite düzeyinde araştırma stajı tamamlamış ve uluslararası proje ortamlarında çalışmıştır. Teknik yetkinliğini iş süreçleri ve paydaş iletişimiyle birleştirerek katkı sunmayı hedeflemektedir.",
     "experience": [
+      { "title": "Bağımsız projeler", "org": "Kişisel çalışma", "dates": "2026 – bugün", "place": "", "work": true, "bullets": [
+        "FF: KOBİ’ler için nakit açığı tahmini (FastAPI, PostgreSQL, scikit-learn, React); ileriye dönük (walk-forward) değerlendirildi, Docker ile paketlendi.",
+        "PDF Translator: PDF’leri düzenini koruyarak yerelde çevirir; taranmış sayfalar için OCR ve GPU desteği.",
+        "QR Yoklama: bitirme projesini katmanlı, test edilmiş, Türkçe ve İngilizce bir Flask uygulaması olarak baştan yazdı.",
+        "sqreader: Çağrı Anıl Okumuş’un açık kaynak Squad maç kaydedicisine Windows desteğini geliştirdi."
+      ] },
       { "title": "Junior System Developer (Ofis Asistanı)", "org": "IPCEU", "dates": "Haz 2025 – Oca 2026", "place": "Ankara", "bullets": [
         "Staj sürecinde başlatılan iç sistem projesini tamamlayarak şirket genelinde aktif kullanıma aldı.",
         "Finans Takip Uygulaması: Flask & Supabase ile geliştirilen araç, harcama takibini dijital ortama taşıdı ve raporlama süresini belirgin biçimde kısalttı.",
