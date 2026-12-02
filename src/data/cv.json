@@ -1,13 +1,15 @@
 {
   "en": {
     "h": { "summary": "SUMMARY", "experience": "EXPERIENCE", "volunteering": "VOLUNTEERING & MEMBERSHIPS", "education": "EDUCATION", "languages": "LANGUAGES", "skills": "TECHNICAL SKILLS" },
-    "summary": "Management Information Systems graduate focused on software and business development. Hands-on experience building internal web systems with Flask and Supabase, completed a university-level research internship in Germany and worked across international project environments. Aims to combine technical skills with business processes and stakeholder communication.",
+    "location": "Ankara, Türkiye → Stuttgart, Germany (from March 2027)",
+    "summary": "Python developer with a B.Sc. in Management Information Systems, building web applications end to end – from data model and backend to deployment – mainly with Flask, FastAPI and PostgreSQL. Took two internal tools at IPCEU from first version to daily company-wide use; since 2026, independent projects in forecasting, document processing and systems programming, documented on a technical blog. Business-development background in process analysis and stakeholder communication. Starting the M.Sc. Computer Science at the University of Stuttgart in Summer Semester 2027.",
     "experience": [
-      { "title": "Independent projects", "org": "Self-directed", "dates": "2026 – present", "place": "", "work": true, "bullets": [
-        "FF: liquidity-gap forecasting for small businesses (FastAPI, PostgreSQL, scikit-learn, React), evaluated walk-forward and packaged with Docker.",
-        "PDF Translator: translates PDFs locally while keeping their layout, with OCR for scanned pages and GPU support.",
-        "QR Yoklama: rewrote the graduation project as a layered, tested Flask app in Turkish and English.",
-        "sqreader: built the Windows support for Çağrı Anıl Okumuş’s open-source Squad match recorder."
+      { "title": "Independent Software Projects", "org": "Self-directed", "dates": "2026 – present", "place": "Remote", "work": true, "bullets": [
+        "FF – Financial Forecasting: liquidity-gap forecasting for small businesses (FastAPI, PostgreSQL, scikit-learn, React, Docker); moved to walk-forward backtesting after showing that a 0.994 k-fold score was not real forecasting skill.",
+        "ERØL Tasks: team task tracker (Flask, SQLAlchemy) with approval flow, recurring tasks and e-mail reminders; live demo online.",
+        "PDF Translator: offline PDF translation that keeps the layout by replacing text on the vector page, plus OCR (PyMuPDF, MarianMT).",
+        "QR Yoklama: rewrote the graduation project’s QR attendance app (Flask, Supabase, pytest) with signed, expiring codes.",
+        "sqreader (open source): built Windows support for Çağrı Anıl Okumuş’s Squad match recorder – Win32 process-memory reading and PE image parsing (Python, PowerShell)."
       ] },
       { "title": "Junior System Developer (Office Assistant)", "org": "IPCEU", "dates": "Jun 2025 – Jan 2026", "place": "Ankara, Türkiye", "bullets": [
         "Completed the internal system project initiated during the internship and successfully deployed it company-wide.",
@@ -24,41 +26,44 @@
       ] },
       { "title": "Assistant Researcher", "org": "University of Stuttgart", "dates": "Jun 2024 – Sep 2024", "place": "Stuttgart, Germany", "bullets": [
         "Conducted academic research on the Non-Intrusive Load Monitoring (NILM) problem in data centres.",
-        "Analysed and interpreted large datasets, contributed to data collection pipelines using Prometheus-based monitoring infrastructure."
+        "Analysed large datasets and contributed to data collection pipelines built on Prometheus-based monitoring."
       ] },
       { "title": "Chief Marketing Officer", "org": "BISTEK Software", "dates": "Mar 2022 – Oct 2022", "place": "Ankara, Türkiye", "bullets": [
-        "Contributed to the development of data-driven marketing strategies using Python and Excel.",
-        "Provided coordination support across project planning and marketing processes."
+        "Contributed to data-driven marketing strategies using Python and Excel."
       ] }
     ],
     "volunteering": [
       { "title": "Board Member / Project Coordinator", "org": "GOYoung Association", "dates": "2023 – 2025", "bullets": [
-        "In March 2025, officially represented the NGO as a participant in the EU-funded Skill4Success project held in Mallorca, Spain, and completed entrepreneurship training.",
-        "Researched potential project partnerships for each new call period and prepared independent project proposals."
+        "Represented the NGO in the EU-funded Skill4Success project (Mallorca, March 2025) incl. entrepreneurship training; researched partners and prepared project proposals for each call."
       ] }
     ],
-    "education": ["Ankara Yıldırım Beyazıt University", "Management Information Systems – BSc  |  GPA: 3.41 / 4.00  |  2020–2025"],
+    "education": [
+      { "school": "University of Stuttgart", "degree": "M.Sc. Computer Science · admitted", "dates": "from Summer Semester 2027" },
+      { "school": "Ankara Yıldırım Beyazıt University", "degree": "Management Information Systems – BSc · GPA: 3.41 / 4.00", "dates": "2020–2025" }
+    ],
     "languages": [["Turkish", "Native"], ["English", "C1 (IELTS Academic 7.0)"], ["German", "A1 (Basic)"]],
-    "skills": [["Programming & Frameworks", "Python (Flask, Django), HTML/CSS/JavaScript"], ["Databases", "PostgreSQL, Supabase"], ["Monitoring & DevOps", "Prometheus, Git"], ["Office & Productivity", "MS Office (Excel, Word, PowerPoint)"]]
+    "skills": [["Main stack", "Python (Flask, FastAPI, SQLAlchemy), PostgreSQL / SQL, Supabase, pytest, Git"], ["Also used in projects", "React, TypeScript / JavaScript, HTML/CSS, Docker, scikit-learn, Flutter, Django"], ["Other tools", "Prometheus, MS Office (Excel, Word, PowerPoint)"]]
   },
   "de": {
     "h": { "summary": "PROFIL", "experience": "BERUFSERFAHRUNG", "volunteering": "EHRENAMT & MITGLIEDSCHAFTEN", "education": "AUSBILDUNG", "languages": "SPRACHEN", "skills": "IT-KENNTNISSE" },
-    "summary": "B.Sc. in Wirtschaftsinformatik mit Schwerpunkt auf Software- und Geschäftsentwicklung. Praktische Erfahrung in der Entwicklung interner Websysteme mit Flask und Supabase, ein Forschungspraktikum an einer Universität in Deutschland sowie Arbeit in internationalen Projektumfeldern. Ziel ist es, technische Kompetenz mit Geschäftsprozessen und der Kommunikation mit Stakeholdern zu verbinden.",
+    "location": "Ankara, Türkei → Stuttgart (ab März 2027)",
+    "summary": "Python-Entwickler (B.Sc. Wirtschaftsinformatik), der Webanwendungen vom Datenmodell bis zum Deployment umsetzt, vor allem mit Flask, FastAPI und PostgreSQL. Bei IPCEU zwei interne Tools bis zur täglichen, unternehmensweiten Nutzung gebracht; seit 2026 eigene Projekte in Prognose, Dokumentenverarbeitung und Systemprogrammierung, dokumentiert in einem technischen Blog. Erfahrung in Prozessanalyse und Stakeholder-Kommunikation aus der Geschäftsentwicklung. Ab Sommersemester 2027 M.Sc. Informatik an der Universität Stuttgart.",
     "experience": [
-      { "title": "Eigene Projekte", "org": "Eigeninitiative", "dates": "2026 – heute", "place": "", "work": true, "bullets": [
-        "FF: Liquiditätsprognose für KMU (FastAPI, PostgreSQL, scikit-learn, React), walk-forward evaluiert und mit Docker paketiert.",
-        "PDF Translator: übersetzt PDFs lokal unter Erhalt des Layouts, mit OCR für gescannte Seiten und GPU-Unterstützung.",
-        "QR Yoklama: das Abschlussprojekt als geschichtete, getestete Flask-App auf Türkisch und Englisch neu geschrieben.",
-        "sqreader: die Windows-Unterstützung für den Open-Source-Squad-Match-Recorder von Çağrı Anıl Okumuş entwickelt."
+      { "title": "Eigene Softwareprojekte", "org": "Eigeninitiative", "dates": "2026 – heute", "place": "Remote", "work": true, "bullets": [
+        "FF – Financial Forecasting: Liquiditätsprognose für KMU (FastAPI, PostgreSQL, scikit-learn, React, Docker); auf Walk-forward-Backtesting umgestellt, nachdem ein k-fold-Score von 0,994 sich als keine echte Prognoseleistung erwies.",
+        "ERØL Tasks: Aufgabenverwaltung für Teams (Flask, SQLAlchemy) mit Freigaben, Wiederholungen und E-Mail-Erinnerungen; Live-Demo.",
+        "PDF Translator: Offline-Übersetzung von PDFs mit erhaltenem Layout durch Textersetzung auf der Vektorseite (PyMuPDF, MarianMT), mit OCR für Scans.",
+        "QR Yoklama: QR-Anwesenheits-App des Abschlussprojekts mit signierten, ablaufenden Codes neu geschrieben (Flask, pytest).",
+        "sqreader (Open Source): Windows-Unterstützung für den Squad-Match-Recorder von Çağrı Anıl Okumuş (Win32-Speicherzugriff, PE-Analyse; Python, PowerShell)."
       ] },
       { "title": "Junior System Developer (Office Assistant)", "org": "IPCEU", "dates": "Juni 2025 – Jan. 2026", "place": "Ankara, Türkei", "bullets": [
         "Das im Praktikum begonnene interne Systemprojekt abgeschlossen und unternehmensweit eingeführt.",
         "Finance Tracker App: Mit Flask & Supabase entwickelt; überführte die Ausgabenerfassung von manuellen Abläufen auf eine digitale Plattform und verkürzte den wöchentlichen Berichtsaufwand deutlich.",
-        "Task Tracker App: Zentralisierte die teaminterne Aufgabenverwaltung; wird täglich von mehreren Mitarbeitenden aktiv genutzt."
+        "Task Tracker App: Zentralisierte die teaminterne Aufgabenverwaltung; täglich von mehreren Mitarbeitenden genutzt."
       ] },
       { "title": "Praktikum IT & Business Development", "org": "IPCEU", "dates": "Jan. 2025 – Juni 2025", "place": "Ankara, Türkei", "bullets": [
-        "An allen Phasen des Projektmanagement-Zyklus beteiligt und dabei praktische Erfahrung in der Produktentwicklung gesammelt.",
-        "Erste Version der Finance Tracker App entwickelt; nach dem Praktikum in Vollzeit übernommen, um das Projekt abzuschließen."
+        "An allen Phasen des Projektmanagement-Zyklus beteiligt; praktische Erfahrung in der Produktentwicklung.",
+        "Erste Version der Finance Tracker App entwickelt; danach in Vollzeit übernommen, um sie abzuschließen."
       ] },
       { "title": "Assistenz der Geschäftsführung", "org": "BISTEK Software", "dates": "Dez. 2024 – Sep. 2025", "place": "Ankara, Türkei", "bullets": [
         "Internationale Beziehungen und strategische Partnerschaften betreut.",
@@ -66,32 +71,35 @@
       ] },
       { "title": "Forschungspraktikum (Assistant Researcher)", "org": "Universität Stuttgart", "dates": "Juni 2024 – Sep. 2024", "place": "Stuttgart, Deutschland", "bullets": [
         "Akademische Forschung zum Problem des Non-Intrusive Load Monitoring (NILM) in Rechenzentren.",
-        "Große Datensätze analysiert und interpretiert; an Pipelines zur Datenerfassung mit einer Prometheus-basierten Monitoring-Infrastruktur mitgewirkt."
+        "Große Datensätze analysiert; an Pipelines zur Datenerfassung auf Basis von Prometheus-Monitoring mitgewirkt."
       ] },
       { "title": "Chief Marketing Officer", "org": "BISTEK Software", "dates": "März 2022 – Okt. 2022", "place": "Ankara, Türkei", "bullets": [
-        "An der Entwicklung datengetriebener Marketingstrategien mit Python und Excel mitgewirkt.",
-        "Koordination in Projektplanungs- und Marketingprozessen unterstützt."
+        "An datengetriebenen Marketingstrategien mit Python und Excel mitgewirkt."
       ] }
     ],
     "volunteering": [
       { "title": "Vorstandsmitglied / Projektkoordination", "org": "GOYoung Association", "dates": "2023 – 2025", "bullets": [
-        "Im März 2025 den Verein offiziell beim EU-geförderten Projekt Skill4Success in Mallorca, Spanien, vertreten und ein Entrepreneurship-Training absolviert.",
-        "Für jede neue Ausschreibungsrunde mögliche Projektpartnerschaften recherchiert und eigenständig Projektanträge erstellt."
+        "Den Verein beim EU-geförderten Projekt Skill4Success (Mallorca, März 2025) inkl. Entrepreneurship-Training vertreten; für jede Ausschreibungsrunde Partner recherchiert und Projektanträge erstellt."
       ] }
     ],
-    "education": ["Ankara Yıldırım Beyazıt Universität", "Wirtschaftsinformatik – B.Sc.  |  GPA: 3,41 / 4,00  |  2020–2025"],
+    "education": [
+      { "school": "Universität Stuttgart", "degree": "Informatik – M.Sc. · Zulassung erhalten", "dates": "ab Sommersemester 2027" },
+      { "school": "Ankara Yıldırım Beyazıt Universität", "degree": "Wirtschaftsinformatik – B.Sc. · GPA: 3,41 / 4,00", "dates": "2020–2025" }
+    ],
     "languages": [["Türkisch", "Muttersprache"], ["Englisch", "C1 (IELTS Academic 7.0)"], ["Deutsch", "A1 (Grundkenntnisse)"]],
-    "skills": [["Programmierung & Frameworks", "Python (Flask, Django), HTML/CSS/JavaScript"], ["Datenbanken", "PostgreSQL, Supabase"], ["Monitoring & DevOps", "Prometheus, Git"], ["Office & Produktivität", "MS Office (Excel, Word, PowerPoint)"]]
+    "skills": [["Hauptstack", "Python (Flask, FastAPI, SQLAlchemy), PostgreSQL / SQL, Supabase, pytest, Git"], ["Zusätzlich in Projekten eingesetzt", "React, TypeScript / JavaScript, HTML/CSS, Docker, scikit-learn, Flutter, Django"], ["Weitere Tools", "Prometheus, MS Office (Excel, Word, PowerPoint)"]]
   },
   "tr": {
     "h": { "summary": "ÖZET", "experience": "DENEYİM", "volunteering": "GÖNÜLLÜ ÇALIŞMALAR & ÜYELİKLER", "education": "EĞİTİM", "languages": "DİLLER", "skills": "TEKNİK BECERİLER" },
-    "summary": "Yönetim Bilişim Sistemleri alanında lisans derecesine sahip, yazılım geliştirme ve iş geliştirme odaklı bir profesyonel. Flask ve Supabase ile iç sistem geliştirme konusunda uygulamalı deneyime sahip, Almanya’da üniversite düzeyinde araştırma stajı tamamlamış ve uluslararası proje ortamlarında çalışmıştır. Teknik yetkinliğini iş süreçleri ve paydaş iletişimiyle birleştirerek katkı sunmayı hedeflemektedir.",
+    "location": "Ankara → Stuttgart, Almanya (Mart 2027’den itibaren)",
+    "summary": "Web uygulamalarını veri modelinden backend’e ve yayına kadar uçtan uca geliştiren, Yönetim Bilişim Sistemleri mezunu bir Python geliştiricisi; ağırlıklı olarak Flask, FastAPI ve PostgreSQL kullanıyor. IPCEU’da iki iç aracı ilk sürümden şirket genelinde günlük kullanıma taşıdı; 2026’dan bu yana tahminleme, doküman işleme ve sistem programlama alanlarında bağımsız projeler geliştirip teknik bir blogda belgeliyor. Süreç analizi ve paydaş iletişimi alanlarında iş geliştirme deneyimine sahip. 2027 Yaz Dönemi’nde Stuttgart Üniversitesi’nde Bilgisayar Bilimi yüksek lisansına başlıyor.",
     "experience": [
-      { "title": "Bağımsız projeler", "org": "Kişisel çalışma", "dates": "2026 – bugün", "place": "", "work": true, "bullets": [
-        "FF: KOBİ’ler için nakit açığı tahmini (FastAPI, PostgreSQL, scikit-learn, React); ileriye dönük (walk-forward) değerlendirildi, Docker ile paketlendi.",
-        "PDF Translator: PDF’leri düzenini koruyarak yerelde çevirir; taranmış sayfalar için OCR ve GPU desteği.",
-        "QR Yoklama: bitirme projesini katmanlı, test edilmiş, Türkçe ve İngilizce bir Flask uygulaması olarak baştan yazdı.",
-        "sqreader: Çağrı Anıl Okumuş’un açık kaynak Squad maç kaydedicisine Windows desteğini geliştirdi."
+      { "title": "Bağımsız Yazılım Projeleri", "org": "Kişisel çalışma", "dates": "2026 – bugün", "place": "Uzaktan", "work": true, "bullets": [
+        "FF – Financial Forecasting: KOBİ’ler için nakit açığı tahmini (FastAPI, PostgreSQL, scikit-learn, React, Docker); 0,994’lük k-fold skorunun gerçek tahmin başarısı olmadığını gösterip değerlendirmeyi walk-forward teste taşıdı.",
+        "ERØL Tasks: ekipler için görev takip uygulaması (Flask, SQLAlchemy); onay akışı, tekrarlayan görevler ve e-posta hatırlatmaları; canlı demosu portfolyoda.",
+        "PDF Translator: metni vektör sayfada değiştirerek PDF’leri düzenini koruyup çevrimdışı çeviren araç (PyMuPDF, MarianMT), taramalar için OCR.",
+        "QR Yoklama: bitirme projesi olan QR yoklama uygulamasını imzalı, süreli kodlarla baştan yazdı (Flask, Supabase, pytest).",
+        "sqreader (açık kaynak): Çağrı Anıl Okumuş’un Squad maç kaydedicisine Windows desteği geliştirdi; Win32 API ile süreç belleği okuma ve PE imaj analizi (Python, PowerShell)."
       ] },
       { "title": "Junior System Developer (Ofis Asistanı)", "org": "IPCEU", "dates": "Haz 2025 – Oca 2026", "place": "Ankara", "bullets": [
         "Staj sürecinde başlatılan iç sistem projesini tamamlayarak şirket genelinde aktif kullanıma aldı.",
@@ -108,21 +116,22 @@
       ] },
       { "title": "Stajyer Araştırmacı", "org": "Stuttgart Üniversitesi", "dates": "Haz 2024 – Eyl 2024", "place": "Stuttgart, Almanya", "bullets": [
         "Veri merkezlerinde Non-Intrusive Load Monitoring (NILM) problemi üzerine akademik araştırma yaptı.",
-        "Büyük veri setlerini analiz edip yorumladı, Prometheus tabanlı izleme altyapısıyla veri toplama süreçlerine katkı sağladı."
+        "Büyük veri setlerini analiz etti, Prometheus tabanlı izlemeyle veri toplama süreçlerine katkı sağladı."
       ] },
       { "title": "Pazarlama Şefi", "org": "BISTEK Software", "dates": "Mar 2022 – Eki 2022", "place": "Ankara", "bullets": [
-        "Python ve Excel kullanarak veri odaklı pazarlama stratejileri oluşturulmasına katkıda bulundu.",
-        "Proje planlama ve pazarlama süreçlerinde koordinasyon desteği verdi."
+        "Python ve Excel ile veri odaklı pazarlama stratejilerine katkıda bulundu."
       ] }
     ],
     "volunteering": [
       { "title": "Yönetim Üyesi / Proje Koordinatörü", "org": "GOYoung Derneği", "dates": "2023 – 2025", "bullets": [
-        "Mart 2025’te AB destekli Skill4Success projesi kapsamında STK’yı resmi katılımcı olarak temsil etti, Mallorca’da girişimcilik eğitimi aldı.",
-        "Her çağrı dönemi için potansiyel proje ortaklıkları araştırdı ve bağımsız proje teklifleri hazırladı."
+        "AB destekli Skill4Success projesinde (Mallorca, Mart 2025) derneği temsil etti ve girişimcilik eğitimi aldı; her çağrı dönemi için ortak araştırıp proje teklifleri hazırladı."
       ] }
     ],
-    "education": ["Ankara Yıldırım Beyazıt Üniversitesi", "Yönetim Bilişim Sistemleri – Lisans  |  GPA: 3.41 / 4.00  |  2020–2025"],
+    "education": [
+      { "school": "Stuttgart Üniversitesi", "degree": "Bilgisayar Bilimi – Yüksek Lisans · kabul alındı", "dates": "2027 Yaz Dönemi’nden itibaren" },
+      { "school": "Ankara Yıldırım Beyazıt Üniversitesi", "degree": "Yönetim Bilişim Sistemleri – Lisans · GPA: 3.41 / 4.00", "dates": "2020–2025" }
+    ],
     "languages": [["Türkçe", "Ana dil"], ["İngilizce", "C1 (IELTS Academic 7.0)"], ["Almanca", "A1 (Başlangıç)"]],
-    "skills": [["Programlama & Framework", "Python (Flask, Django), HTML/CSS/JavaScript"], ["Veritabanı", "PostgreSQL, Supabase"], ["İzleme & DevOps", "Prometheus, Git"], ["Ofis & Üretkenlik", "MS Office (Excel, Word, PowerPoint)"]]
+    "skills": [["Ana teknoloji yığını", "Python (Flask, FastAPI, SQLAlchemy), PostgreSQL / SQL, Supabase, pytest, Git"], ["Projelerde ayrıca kullanılanlar", "React, TypeScript / JavaScript, HTML/CSS, Docker, scikit-learn, Flutter, Django"], ["Diğer araçlar", "Prometheus, MS Office (Excel, Word, PowerPoint)"]]
   }
 }

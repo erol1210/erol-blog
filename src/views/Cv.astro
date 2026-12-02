@@ -26,7 +26,6 @@ const sections = [
   { id: 'experience', title: cv.h.experience, items: cv.experience },
   { id: 'volunteering', title: cv.h.volunteering, items: cv.volunteering },
 ];
-const [school, degree] = cv.education;
 const tel = SITE.phone.replace(/\s+/g, '');
 ---
 
@@ -85,19 +84,24 @@ const tel = SITE.phone.replace(/\s+/g, '');
 
       <section aria-labelledby="cv-education">
         <h2 id="cv-education" class="label">{cv.h.education}</h2>
-        <div class="entry">
-          <p class="when label">{degree.split('|').at(-1)?.trim()}</p>
-          <div class="what">
-            <h3>{school}</h3>
-            <p class="where">{degree.split('|').slice(0, -1).map((x) => x.trim()).join(' · ')}</p>
-          </div>
-        </div>
+        <ol class="timeline" role="list">
+          {cv.education.map((e) => (
+            <li class="entry">
+              <p class="when label">{e.dates}</p>
+              <div class="what">
+                <h3>{e.school}</h3>
+                <p class="where">{e.degree}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
 
     <aside class="side">
       <section aria-labelledby="cv-contact">
         <h2 id="cv-contact" class="label">{s.cvContact}</h2>
+        <p class="location">{cv.location}</p>
         <ul class="contact" role="list">
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><a href={`tel:${tel}`}>{SITE.phone}</a></li>
@@ -286,6 +290,10 @@ const tel = SITE.phone.replace(/\s+/g, '');
   .side {
     position: sticky;
     top: 24px;
+  }
+  .location {
+    margin: 0 0 6px;
+    line-height: 1.5;
   }
   .contact {
     list-style: none;
