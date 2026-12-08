@@ -64,3 +64,9 @@ Bazı şeyler hâlâ yanlış. Bütün metin tek bir font dosyasıyla yazılıyo
 ## Bundan ne öğrendim
 
 Bir sayfanın fotoğrafı, sayfanın kendisi değildir. Eski çıktı bir görüntüleyicide doğru görünüyordu ve geçtiği tek test buydu. Sahte modelle çalışan testler kodumdaki hataları buldu. Gerçek çalıştırma ise dünya hakkındaki varsayımlarımdaki hataları buldu: model adları, fontlar, eksik araçlar. İkisine de ihtiyacım vardı.
+
+## Güncelleme, 8 Aralık 2026
+
+Hâlâ yanlış olan şeylerin çoğu düzeldi. Metin artık paragraf paragraf çevriliyor ve stil parçası başına geri yazılıyor; böylece kalın, italik ve renk doğru kelimelerde kalıyor. Başlıklar belgenin kendi font ailesini ya da aynı ölçülere sahip bir sistem fontunu kullanıyor. Yukarıdakiyle aynı türden bir deneme belgesinde başlıklar artık kalın ve orijinal boyutunda çıkıyor, e-posta adresi de bozulmadan geliyor. Döndürülmüş sayfalar arka plan görüntüsüne dönüşmek yerine vektörel kalıyor; OCR metni beyaz kutu yerine sayfanın kendi zemin rengiyle kapatılıyor.
+
+Araca ayrıca kaynakla çeviriyi yan yana gösterip çevrilmemiş ya da küçülmüş satırları işaretleyen bir kontrol raporu, korunacak ya da değişecek terimler için bir sözlük ve yerel bir sürükle-bırak sayfası eklendi.

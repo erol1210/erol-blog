@@ -61,3 +61,10 @@ Die Testsuite umfasst 374 Tests. Sie laufen gegen einen In-Memory-Ersatz für de
 ## Was ich daraus mitnehme
 
 In einer Demo gibt es nur ehrliche Nutzer. Das Original tat, was es versprach, solange niemand etwas ausprobierte. Die nützliche Frage war nicht „Funktioniert es?“, sondern „Was behauptet diese Funktion?“ Der QR-Code behauptet: *Diese Person war im Raum.* Und dann: Was müsste stimmen, damit diese Behauptung stimmt? Diese Frage hat mehr gefunden, als jedes noch so lange Durchklicken des Normalfalls je gefunden hätte.
+
+## Nachtrag, 8. Dezember 2026
+
+Zwei Dinge in diesem Beitrag haben sich seitdem geändert.
+
+- **Die Login-Grenzen** liegen nicht mehr im Speicher jedes einzelnen Workers. Die Zähler stehen jetzt in einer Supabase-Tabelle, die alle Worker teilen. Als Schlüssel dient ein HMAC der Matrikelnummer, des Lehrkraft-Codes oder der IP-Adresse, der Rohwert wird also nie gespeichert. Ist die Tabelle nicht erreichbar, zählt die App wieder im Speicher und schreibt eine Warnung ins Log, statt den Login scheitern zu lassen.
+- **Das Foto, das nach Hause geschickt wird,** hat jetzt ein zweites Hindernis. Beim Öffnen des QR-Codes kann die Lehrkraft eine Standortprüfung einschalten. Die Position des Raums wandert in das signierte Token, und ein Scan zählt nur, wenn das Handy der Person höchstens etwa 150 Meter davon entfernt ist, plus die Genauigkeit beider Geräte. Der Standort der Studierenden wird nicht gespeichert.

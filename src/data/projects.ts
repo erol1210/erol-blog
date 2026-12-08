@@ -12,6 +12,8 @@ import meplanner1 from '../assets/work/meplanner-1.png';
 import meplanner2 from '../assets/work/meplanner-2.png';
 import meplannerPhone1 from '../assets/work/meplanner-phone-1.png';
 import meplannerPhone2 from '../assets/work/meplanner-phone-2.png';
+import meplannerWeek from '../assets/work/meplanner-week.png';
+import meplannerShop from '../assets/work/meplanner-shop.png';
 import heimdall1 from '../assets/work/heimdall-1.png';
 import heimdall2 from '../assets/work/heimdall-2.png';
 import heimdall3 from '../assets/work/heimdall-3.png';
@@ -21,11 +23,13 @@ import ff1 from '../assets/work/ff-1.png';
 import ff2 from '../assets/work/ff-2.png';
 import ff3 from '../assets/work/ff-3.png';
 import ff4 from '../assets/work/ff-4.png';
+import ffReadiness from '../assets/work/ff-readiness.png';
 import treffy1 from '../assets/work/treffy-1.png';
 import treffy2 from '../assets/work/treffy-2.png';
 import treffy3 from '../assets/work/treffy-3.png';
 import treffy4 from '../assets/work/treffy-4.png';
 import treffy5 from '../assets/work/treffy-5.png';
+import treffyNotifications from '../assets/work/treffy-notifications.png';
 import toplumail1 from '../assets/work/toplumail-1.png';
 import toplumail2 from '../assets/work/toplumail-2.png';
 import toplumail3 from '../assets/work/toplumail-3.png';
@@ -34,8 +38,11 @@ import qr2 from '../assets/work/qr-2.png';
 import qr3 from '../assets/work/qr-3.png';
 import qr4 from '../assets/work/qr-4.png';
 import qr5 from '../assets/work/qr-5.png';
-import pdf1 from '../assets/work/pdf-1.png';
-import pdf2 from '../assets/work/pdf-2.png';
+import qrStats from '../assets/work/qr-stats.png';
+import qrLocation from '../assets/work/qr-location.png';
+import pdfResult from '../assets/work/pdf-result.png';
+import pdfWebui from '../assets/work/pdf-webui.png';
+import pdfReview from '../assets/work/pdf-review.png';
 import sqreader1 from '../assets/work/sqreader-1.png';
 
 /**
@@ -167,26 +174,34 @@ export const projects: Project[] = [
     demo: 'https://meplanner-demo.onrender.com',
     shots: [
       s(meplanner1, 'browser', 'localhost/',
-        'mePlanner day plan on desktop: meals per slot, calendar, today’s recipes.',
-        'mePlanner-Tagesplan am Desktop: Mahlzeiten je Slot, Kalender, heutige Rezepte.',
-        'Masaüstünde mePlanner gün planı: öğünler, takvim, bugünün tarifleri.'),
+        'mePlanner day plan on desktop: meals per slot, a day / week switch, calendar, today’s recipes.',
+        'mePlanner-Tagesplan am Desktop: Mahlzeiten je Slot, Umschalter Tag / Woche, Kalender, heutige Rezepte.',
+        'Masaüstünde mePlanner gün planı: öğünler, gün / hafta seçici, takvim, bugünün tarifleri.'),
+      s(meplannerWeek, 'browser', 'localhost/',
+        'Week view: seven days of meals at a glance, with water and calorie charts against the goals.',
+        'Wochenansicht: sieben Tage Mahlzeiten auf einen Blick, mit Wasser- und Kaloriendiagramm gegen die Ziele.',
+        'Hafta görünümü: yedi günün öğünleri bir bakışta; hedeflere karşı su ve kalori grafikleri.'),
       s(meplannerPhone1, 'phone', undefined,
         'mePlanner on a phone: week strip and meal list.',
         'mePlanner auf dem Handy: Wochenleiste und Mahlzeitenliste.',
         'Telefonda mePlanner: hafta şeridi ve öğün listesi.'),
+      s(meplannerShop, 'browser', 'localhost/#alisveris',
+        'Grocery list built from the planned recipes of the week: each ingredient with the meals that need it.',
+        'Einkaufsliste aus den geplanten Rezepten der Woche: jede Zutat mit den Mahlzeiten, die sie brauchen.',
+        'Haftanın planlı tariflerinden çıkan alışveriş listesi: her malzeme, onu gerektiren öğünlerle.'),
       s(meplanner2, 'browser', 'localhost/#tarifler',
-        'Recipe collection with ingredients and a form for a new recipe.',
-        'Rezeptsammlung mit Zutaten und Formular für ein neues Rezept.',
-        'Malzemeleriyle tarif koleksiyonu ve yeni tarif formu.'),
+        'Recipe collection: a recipe shared by secret link, which anyone with the link can save to their own account.',
+        'Rezeptsammlung: ein per geheimem Link geteiltes Rezept, das alle mit dem Link ins eigene Konto übernehmen können.',
+        'Tarif koleksiyonu: gizli bağlantıyla paylaşılan bir tarif; bağlantıyı alan herkes kendi hesabına ekleyebilir.'),
       s(meplannerPhone2, 'phone', undefined,
-        'Recipes on a phone.',
-        'Rezepte auf dem Handy.',
-        'Telefonda tarifler.'),
+        'The grocery list on a phone.',
+        'Die Einkaufsliste auf dem Handy.',
+        'Telefonda alışveriş listesi.'),
     ],
     text: {
-      en: 'Meal planner: spread meals over the day, keep recipes, track water and calorie goals. Works on desktop and phone.',
-      de: 'Essensplaner: Mahlzeiten über den Tag verteilen, Rezepte sammeln, Wasser- und Kalorienziele im Blick. Für Desktop und Handy.',
-      tr: 'Yemek planlayıcı: öğünleri güne yay, tariflerini sakla, su ve kalori hedeflerini takip et. Masaüstünde ve telefonda çalışır.',
+      en: 'Meal planner: spread meals over the day or see the whole week, keep and share recipes, get a grocery list for any range, and track water and calories against your goals. Works on desktop and phone.',
+      de: 'Essensplaner: Mahlzeiten über den Tag verteilen oder die ganze Woche sehen, Rezepte sammeln und teilen, Einkaufsliste für jeden Zeitraum, Wasser und Kalorien gegen die eigenen Ziele. Für Desktop und Handy.',
+      tr: 'Yemek planlayıcı: öğünleri güne yay ya da bütün haftayı gör, tariflerini sakla ve paylaş, istediğin aralık için alışveriş listesi al, su ve kaloriyi hedeflerine göre takip et. Masaüstünde ve telefonda çalışır.',
     },
   },
   {
@@ -213,9 +228,9 @@ export const projects: Project[] = [
         'Plugin yönetimi: amaca göre gruplanmış aç/kapa ve ayarlar, tek yeniden başlatmayla uygulanır.'),
     ],
     text: {
-      en: 'Web admin and moderation panel for a Squad game server community: players, bans, live events, built on SquadJS.',
-      de: 'Web-Admin- und Moderationspanel für eine Squad-Gameserver-Community: Spieler, Banns, Live-Ereignisse, gebaut auf SquadJS.',
-      tr: 'Bir Squad oyun sunucusu topluluğu için web yönetim ve moderasyon paneli: oyuncular, banlar, canlı olaylar; SquadJS üzerine.',
+      en: 'Web admin and moderation panel for a Squad game server community, built on SquadJS: players, bans, live events, and a live map fed by sqreader. Weekly reports pick a player of the week and draw a card to share.',
+      de: 'Web-Admin- und Moderationspanel für eine Squad-Gameserver-Community, gebaut auf SquadJS: Spieler, Banns, Live-Ereignisse und eine Live-Karte, die von sqreader gespeist wird. Wochenberichte küren eine Spielerin oder einen Spieler der Woche und zeichnen eine Karte zum Teilen.',
+      tr: 'Bir Squad oyun sunucusu topluluğu için web yönetim ve moderasyon paneli, SquadJS üzerine: oyuncular, banlar, canlı olaylar ve verisini sqreader’dan alan canlı harita. Haftalık raporlar haftanın oyuncusunu seçip paylaşılacak bir kart çizer.',
     },
   },
   {
@@ -230,9 +245,9 @@ export const projects: Project[] = [
         'Eklentilerin terminal günlüğü — karşılama, takım dengesi, spawnkill koruması — ve başarılı bir test çalıştırması.'),
     ],
     text: {
-      en: 'Custom plugins for a game server: team balancing, seeder whitelist, spawnkill and teamkill handling, round highlights. Every plugin has tests.',
-      de: 'Eigene Plugins für einen Gameserver: Team-Balance, Seeder-Whitelist, Spawnkill- und Teamkill-Regeln, Rundenhighlights. Jedes Plugin hat Tests.',
-      tr: 'Bir oyun sunucusu için özel eklentiler: takım dengeleme, seeder whitelist, spawnkill ve teamkill kuralları, tur özetleri. Her eklentinin testi var.',
+      en: 'Custom plugins for a game server: team balancing, a whitelist for seeders and supporters, a minimum playtime before someone can lead a squad, spawnkill and teamkill handling, round highlights. Every plugin has tests.',
+      de: 'Eigene Plugins für einen Gameserver: Team-Balance, Whitelist für Seeder und Unterstützende, Mindestspielzeit, bevor jemand einen Trupp führen darf, Spawnkill- und Teamkill-Regeln, Rundenhighlights. Jedes Plugin hat Tests.',
+      tr: 'Bir oyun sunucusu için özel eklentiler: takım dengeleme, seeder ve destekçiler için whitelist, manga kurmak için en az oynama süresi, spawnkill ve teamkill kuralları, tur özetleri. Her eklentinin testi var.',
     },
   },
   {
@@ -283,11 +298,15 @@ export const projects: Project[] = [
         'Walk-forward backtest: accuracy, precision, recall and ROC AUC, with predicted probability per scored date.',
         'Walk-forward-Backtest: Accuracy, Precision, Recall und ROC AUC, mit vorhergesagter Wahrscheinlichkeit je Stichtag.',
         'İleriye dönük backtest: doğruluk, kesinlik, duyarlılık ve ROC AUC; her tarih için tahmin edilen olasılık.'),
+      s(ffReadiness, 'browser', 'localhost:5173/companies/…/upload',
+        'Readiness check before an import: the files are read as an upload would read them, nothing is stored, and the verdict says why the history cannot support an evaluation yet.',
+        'Bereitschaftsprüfung vor dem Import: Die Dateien werden gelesen wie beim Hochladen, gespeichert wird nichts, und das Urteil sagt, warum die Historie noch keine Auswertung trägt.',
+        'İçe aktarmadan önce hazırlık kontrolü: dosyalar yüklemedeki gibi okunur, hiçbir şey kaydedilmez; karar, geçmişin neden henüz bir değerlendirmeyi taşımadığını söyler.'),
     ],
     text: {
-      en: 'Liquidity-gap forecasting for small businesses: financial CSVs go into PostgreSQL, a classifier predicts cash shortfalls, a React UI explains why.',
-      de: 'Liquiditätsprognose für KMU: Finanz-CSVs landen in PostgreSQL, ein Klassifikator sagt Engpässe voraus, eine React-Oberfläche erklärt warum.',
-      tr: 'KOBİ’ler için nakit açığı tahmini: finansal CSV’ler PostgreSQL’e girer, bir sınıflandırıcı nakit sıkışmasını öngörür, React arayüzü nedenini açıklar.',
+      en: 'Liquidity-gap forecasting for small businesses: financial CSVs go into PostgreSQL, a classifier predicts cash shortfalls, a React UI explains why. Ships as a Docker stack, reads Turkish number and date formats, and checks a company’s files before anything is imported.',
+      de: 'Liquiditätsprognose für KMU: Finanz-CSVs landen in PostgreSQL, ein Klassifikator sagt Engpässe voraus, eine React-Oberfläche erklärt warum. Läuft als Docker-Stack, liest türkische Zahlen- und Datumsformate und prüft die Dateien eines Unternehmens, bevor etwas importiert wird.',
+      tr: 'KOBİ’ler için nakit açığı tahmini: finansal CSV’ler PostgreSQL’e girer, bir sınıflandırıcı nakit sıkışmasını öngörür, React arayüzü nedenini açıklar. Docker ile kurulur, Türkçe sayı ve tarih biçimlerini okur, bir şirketin dosyalarını içe aktarmadan önce denetler.',
     },
   },
   {
@@ -296,19 +315,23 @@ export const projects: Project[] = [
     stack: 'Python · PyMuPDF · MarianMT · Tesseract',
     kind: 'real',
     shots: [
-      s(pdf1, 'bare', undefined,
-        'An invented Turkish activity report and the English PDF the tool made from it: header, colours, table and signature stay where they were.',
-        'Ein erfundener türkischer Tätigkeitsbericht und das englische PDF, das das Tool daraus macht: Kopfzeile, Farben, Tabelle und Unterschrift bleiben, wo sie waren.',
-        'Uydurma bir Türkçe faaliyet belgesi ve aracın ondan ürettiği İngilizce PDF: başlık, renkler, tablo ve imza yerinde kalıyor.'),
-      s(pdf2, 'window', 'PowerShell',
-        'The same run in the terminal: font lookup, block and table extraction, translation, then the PDF and an editable Word file.',
-        'Derselbe Lauf im Terminal: Schriftsuche, Block- und Tabellenerkennung, Übersetzung, dann das PDF und eine bearbeitbare Word-Datei.',
-        'Aynı çalıştırma terminalde: font arama, blok ve tablo çıkarımı, çeviri, ardından PDF ve düzenlenebilir bir Word dosyası.'),
+      s(pdfResult, 'bare', undefined,
+        'An invented Turkish activity report and the English PDF the tool made from it: header, colours, bold headings, table and signature stay where they were.',
+        'Ein erfundener türkischer Tätigkeitsbericht und das englische PDF, das das Tool daraus macht: Kopfzeile, Farben, fette Überschriften, Tabelle und Unterschrift bleiben, wo sie waren.',
+        'Uydurma bir Türkçe faaliyet belgesi ve aracın ondan ürettiği İngilizce PDF: başlık, renkler, kalın başlıklar, tablo ve imza yerinde kalıyor.'),
+      s(pdfWebui, 'browser', '127.0.0.1:8765',
+        'The local drag-and-drop page: pick the languages, drop PDFs, get the PDF, the Word file and a review report for each.',
+        'Die lokale Drag-and-drop-Seite: Sprachen wählen, PDFs ablegen, für jedes das PDF, die Word-Datei und einen Prüfbericht bekommen.',
+        'Yerel sürükle-bırak sayfası: dilleri seç, PDF’leri bırak; her biri için PDF, Word dosyası ve kontrol raporu al.'),
+      s(pdfReview, 'browser', '127.0.0.1:8765/…/review.html',
+        'The review report: source and translation side by side, with untranslated or shrunk lines flagged.',
+        'Der Prüfbericht: Quelle und Übersetzung nebeneinander, unübersetzte oder geschrumpfte Zeilen markiert.',
+        'Kontrol raporu: kaynak ve çeviri yan yana; çevrilmemiş ya da küçülmüş satırlar işaretli.'),
     ],
     text: {
-      en: 'Translates PDFs on your own machine and keeps the layout: text is replaced in place on the vector page, tables also go into an editable Word file, scanned pages go through OCR. Any language pair with an open translation model, whole folders at once, on the GPU if there is one.',
-      de: 'Übersetzt PDFs auf dem eigenen Rechner und behält das Layout: Der Text wird auf der Vektorseite an Ort und Stelle ersetzt, Tabellen landen zusätzlich in einer bearbeitbaren Word-Datei, gescannte Seiten laufen durch OCR. Jedes Sprachpaar mit offenem Übersetzungsmodell, ganze Ordner auf einmal, auf der GPU, wenn vorhanden.',
-      tr: 'PDF’leri kendi bilgisayarında, düzeni koruyarak çevirir: metin vektörel sayfada yerinde değiştirilir, tablolar ayrıca düzenlenebilir bir Word dosyasına aktarılır, taranmış sayfalar OCR’dan geçer. Açık çeviri modeli olan her dil çifti, tek seferde bütün klasörler, varsa GPU’da.',
+      en: 'Translates PDFs on your own machine and keeps the layout: text is replaced in place on the vector page, paragraph by paragraph, with its fonts, bold, italics and colours; tables and images also go into an editable Word file; scanned pages go through OCR. A side-by-side review report, a glossary for terms that must stay or change, and a local drag-and-drop page. Any language pair with an open translation model, whole folders at once, on the GPU if there is one.',
+      de: 'Übersetzt PDFs auf dem eigenen Rechner und behält das Layout: Der Text wird auf der Vektorseite an Ort und Stelle ersetzt, Absatz für Absatz, mit Schriften, Fett, Kursiv und Farben; Tabellen und Bilder landen zusätzlich in einer bearbeitbaren Word-Datei; gescannte Seiten laufen durch OCR. Dazu ein Prüfbericht mit Quelle und Übersetzung nebeneinander, ein Glossar für Begriffe, die bleiben oder sich ändern sollen, und eine lokale Drag-and-drop-Seite. Jedes Sprachpaar mit offenem Übersetzungsmodell, ganze Ordner auf einmal, auf der GPU, wenn vorhanden.',
+      tr: 'PDF’leri kendi bilgisayarında, düzeni koruyarak çevirir: metin vektörel sayfada paragraf paragraf, fontu, kalını, italiği ve rengiyle yerinde değiştirilir; tablolar ve görseller ayrıca düzenlenebilir bir Word dosyasına aktarılır; taranmış sayfalar OCR’dan geçer. Kaynakla çeviriyi yan yana gösteren bir kontrol raporu, korunacak ya da değişecek terimler için bir sözlük ve yerel bir sürükle-bırak sayfası var. Açık çeviri modeli olan her dil çifti, tek seferde bütün klasörler, varsa GPU’da.',
     },
   },
   {
@@ -337,11 +360,15 @@ export const projects: Project[] = [
         'Profile with joined events, created events and claimed tasks.',
         'Profil mit besuchten und erstellten Events und übernommenen Aufgaben.',
         'Katıldığı, oluşturduğu etkinlikler ve üstlendiği görevlerle profil.'),
+      s(treffyNotifications, 'phone', undefined,
+        'Notifications: join requests, claimed tasks, changes and reminders before the start; unread ones marked.',
+        'Benachrichtigungen: Beitrittsanfragen, übernommene Aufgaben, Änderungen und Erinnerungen vor Beginn; ungelesene markiert.',
+        'Bildirimler: katılım istekleri, üstlenilen görevler, değişiklikler ve başlamadan önce hatırlatmalar; okunmamışlar işaretli.'),
     ],
     text: {
-      en: 'Mobile app for volunteer get-togethers: create an event, manage who joins, share tasks and contributions. TR, EN and DE from day one.',
-      de: 'Mobile App für gemeinsame Freiwilligenaktionen: Event anlegen, Teilnahme verwalten, Aufgaben und Beiträge teilen. Von Anfang an TR, EN und DE.',
-      tr: 'İmece usulü etkinlikler için mobil uygulama: etkinlik oluştur, katılımı yönet, görev ve katkıları paylaş. İlk günden TR, EN ve DE.',
+      en: 'Mobile app for volunteer get-togethers: create an event, manage who joins, share tasks and contributions, get notified on the phone when something changes or an event is about to start. TR, EN and DE from day one.',
+      de: 'Mobile App für gemeinsame Freiwilligenaktionen: Event anlegen, Teilnahme verwalten, Aufgaben und Beiträge teilen, Benachrichtigungen aufs Handy, wenn sich etwas ändert oder ein Event gleich beginnt. Von Anfang an TR, EN und DE.',
+      tr: 'İmece usulü etkinlikler için mobil uygulama: etkinlik oluştur, katılımı yönet, görev ve katkıları paylaş; bir şey değişince ya da etkinlik başlamak üzereyken telefona bildirim gelir. İlk günden TR, EN ve DE.',
     },
   },
   {
@@ -351,22 +378,22 @@ export const projects: Project[] = [
     kind: 'real',
     shots: [
       s(toplumail1, 'bare', undefined,
-        'Toplu Mail main screen: campaigns on the left; subject, sender, recipients and send status on the right.',
-        'Toplu-Mail-Hauptansicht: Kampagnen links; Betreff, Absender, Empfänger und Versandstatus rechts.',
-        'Toplu Mail ana ekranı: solda kampanyalar; sağda konu, gönderen, alıcılar ve gönderim durumu.'),
+        'Toplu Mail main screen: campaigns with date and state on the left; subject, sender, recipients and a progress bar on the right.',
+        'Toplu-Mail-Hauptansicht: Kampagnen mit Datum und Stand links; Betreff, Absender, Empfänger und Fortschrittsbalken rechts.',
+        'Toplu Mail ana ekranı: solda tarih ve durumuyla kampanyalar; sağda konu, gönderen, alıcılar ve ilerleme çubuğu.'),
       s(toplumail2, 'bare', undefined,
         'Send report: every recipient with status and time, exportable to Excel.',
         'Versandbericht: jede Empfängerin und jeder Empfänger mit Status und Zeit, als Excel exportierbar.',
         'Gönderim raporu: her alıcı durum ve saatiyle, Excel’e aktarılabilir.'),
       s(toplumail3, 'bare', undefined,
-        'Campaign editor in five steps: general, recipients, message, attachments, summary.',
-        'Kampagneneditor in fünf Schritten: Allgemein, Empfänger, Text, Anhänge, Übersicht.',
-        'Beş adımlı kampanya düzenleyici: genel, alıcılar, mail metni, ekler, özet.'),
+        'Campaign editor, step 3 of 5: the message, with {isim} for each recipient’s name and simple formatting.',
+        'Kampagneneditor, Schritt 3 von 5: der Text, mit {isim} für den Namen jeder Empfängerin und jedes Empfängers und einfacher Formatierung.',
+        'Kampanya düzenleyici, 5 adımın 3.’sü: mail metni; her alıcının adı için {isim} ve basit biçimlendirme.'),
     ],
     text: {
-      en: 'Terminal bulk mailer: personal greetings and attachments from an Excel list, and it resumes where it stopped.',
-      de: 'Serienmail im Terminal: persönliche Anrede und Anhänge aus einer Excel-Liste, setzt nach Abbruch dort fort, wo es war.',
-      tr: 'Terminalde toplu mail: Excel listesinden kişiye özel hitap ve eklerle gönderir, yarıda kalırsa kaldığı yerden devam eder.',
+      en: 'Terminal bulk mailer: personal greetings and attachments from an Excel or CSV list, text written in the app or imported from Word, sent through Gmail, Outlook or Microsoft 365. It resumes where it stopped.',
+      de: 'Serienmail im Terminal: persönliche Anrede und Anhänge aus einer Excel- oder CSV-Liste, Text in der App geschrieben oder aus Word übernommen, Versand über Gmail, Outlook oder Microsoft 365. Setzt nach Abbruch dort fort, wo es war.',
+      tr: 'Terminalde toplu mail: Excel ya da CSV listesinden kişiye özel hitap ve eklerle gönderir; metin uygulamada yazılır ya da Word’den alınır; Gmail, Outlook veya Microsoft 365 üzerinden gider. Yarıda kalırsa kaldığı yerden devam eder.',
     },
   },
   {
@@ -379,27 +406,35 @@ export const projects: Project[] = [
         'The lesson’s QR code with a countdown bar: a new code every 20 seconds, each valid for a minute, so a photo sent to a friend soon stops working.',
         'QR-Code der Stunde mit Countdown-Balken: alle 20 Sekunden ein neuer Code, jeder eine Minute gültig – ein weitergeschicktes Foto hilft also nicht lange.',
         'Dersin QR kodu ve geri sayım çubuğu: her 20 saniyede yeni kod, her biri bir dakika geçerli; arkadaşa atılan fotoğraf kısa sürede işe yaramaz.'),
+      s(qrLocation, 'browser', 'localhost/ogretmen/yoklama?tab=qr',
+        'Opening a lesson’s QR code with the optional location check: students then count only if they scan it near the classroom.',
+        'QR-Code einer Stunde mit optionaler Standortprüfung öffnen: Dann zählt nur, wer in der Nähe des Raums scannt.',
+        'Bir dersin QR kodunu isteğe bağlı konum doğrulamasıyla açmak: öğrenci ancak dersliğin yakınında okutursa sayılır.'),
       s(qr2, 'browser', 'localhost/ogretmen/yoklama',
         'Attendance history of one course: present, excused and absent per lesson, with details, corrections and Excel export.',
         'Anwesenheitsverlauf eines Kurses: anwesend, entschuldigt und abwesend je Stunde, mit Details, Korrektur und Excel-Export.',
         'Bir dersin yoklama geçmişi: her oturumda gelen, izinli ve gelmeyen; detay, düzeltme ve Excel çıktısı.'),
+      s(qrStats, 'browser', 'localhost/course/2/stats',
+        'Absence statistics for one course: who is over the limit, who has no absences left, and one button to warn them by e-mail.',
+        'Fehlzeitenstatistik eines Kurses: wer über der Grenze liegt, wer keine Fehltage mehr hat, und ein Knopf, um sie per E-Mail zu warnen.',
+        'Bir dersin devamsızlık istatistikleri: sınırı aşan, devamsızlık hakkı kalmayan öğrenciler ve onları e-postayla uyarmak için tek düğme.'),
       s(qr3, 'browser', 'localhost/course/1',
         'Course detail: who scanned in today, and a manual attendance form the teacher can correct.',
         'Kursdetail: wer sich heute per QR angemeldet hat, und ein Formular, mit dem die Lehrkraft nachträglich korrigiert.',
         'Ders detayı: bugün QR ile kimin katıldığı ve öğretmenin sonradan düzeltebildiği elle yoklama formu.'),
       s(qr4, 'browser', 'localhost/ogrenci/yoklama',
-        'Student view: enrolled courses, each with an attendance strip and rate.',
-        'Studierendenansicht: belegte Kurse, jeweils mit Anwesenheitsleiste und Quote.',
-        'Öğrenci ekranı: kayıtlı dersler, her birinde katılım şeridi ve oranı.'),
+        'Student view: enrolled courses, each with an attendance strip, rate and the absences still allowed.',
+        'Studierendenansicht: belegte Kurse, jeweils mit Anwesenheitsleiste, Quote und den noch erlaubten Fehltagen.',
+        'Öğrenci ekranı: kayıtlı dersler, her birinde katılım şeridi, oranı ve kalan devamsızlık hakkı.'),
       s(qr5, 'browser', 'localhost/',
         'Sign-in with a student / academic switch and a TR | EN language toggle.',
         'Anmeldung mit Umschalter Studierende / Lehrende und TR | EN-Sprachwahl.',
         'Öğrenci / akademisyen seçimli giriş ekranı, TR | EN dil seçici.'),
     ],
     text: {
-      en: 'Graduation project, later rewritten: classroom attendance by QR code. The teacher shows a short-lived code, students scan it with their phone, the list fills itself. Excel import and export, Turkish and English, covered by tests.',
-      de: 'Abschlussprojekt, später neu geschrieben: Anwesenheit per QR-Code. Die Lehrkraft zeigt einen kurzlebigen Code, Studierende scannen ihn mit dem Handy, die Liste füllt sich selbst. Excel-Import und -Export, Türkisch und Englisch, mit Tests abgesichert.',
-      tr: 'Bitirme projesi, sonradan baştan yazıldı: QR kodla derste yoklama. Öğretmen kısa ömürlü bir kod gösterir, öğrenciler telefonla okutur, liste kendiliğinden dolar. Excel’den içe ve dışa aktarma, Türkçe ve İngilizce, testlerle güvence altında.',
+      en: 'Graduation project, later rewritten: classroom attendance by QR code. The teacher shows a short-lived code, students scan it with their phone, the list fills itself; an optional location check stops scans from outside the room. Absence limits per course, with statistics and e-mail warnings. Excel import and export, Turkish and English, covered by tests.',
+      de: 'Abschlussprojekt, später neu geschrieben: Anwesenheit per QR-Code. Die Lehrkraft zeigt einen kurzlebigen Code, Studierende scannen ihn mit dem Handy, die Liste füllt sich selbst; eine optionale Standortprüfung verhindert Scans von außerhalb des Raums. Fehlzeitengrenzen je Kurs, mit Statistik und Warnung per E-Mail. Excel-Import und -Export, Türkisch und Englisch, mit Tests abgesichert.',
+      tr: 'Bitirme projesi, sonradan baştan yazıldı: QR kodla derste yoklama. Öğretmen kısa ömürlü bir kod gösterir, öğrenciler telefonla okutur, liste kendiliğinden dolar; isteğe bağlı konum doğrulaması sınıf dışından okutmayı engeller. Ders başına devamsızlık sınırı, istatistikler ve e-postayla uyarı. Excel’den içe ve dışa aktarma, Türkçe ve İngilizce, testlerle güvence altında.',
     },
   },
 ];

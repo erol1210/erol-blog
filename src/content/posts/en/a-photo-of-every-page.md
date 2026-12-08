@@ -64,3 +64,9 @@ Some things are still wrong. All text is written with one font file, so headings
 ## What I took from it
 
 A picture of a page is not a page. The old output looked right in a viewer, and that was the only test it ever had. The fake-model tests found the bugs in my code. The real run found the bugs in my assumptions about the world: model names, fonts, missing tools. I needed both.
+
+## Update, 8 December 2026
+
+Most of what was still wrong has been fixed. The text is now translated paragraph by paragraph and written back per style run, so bold, italics and colour stay on the right words. Headings use the document’s own font family, or a system font with the same metrics. On the same kind of test document as above, headings now come out bold and at their original size, and the e-mail address comes through intact. Rotated pages stay vector instead of becoming a background image, and OCR text is covered with the page’s own background colour rather than a white box.
+
+The tool also grew a side-by-side review report that flags untranslated or shrunk lines, a glossary for terms that must stay or change, and a local drag-and-drop page.
