@@ -64,3 +64,9 @@ Manches stimmt noch nicht. Der gesamte Text wird mit einer einzigen Schriftdatei
 ## Was ich daraus mitnehme
 
 Ein Foto einer Seite ist keine Seite. Die alte Ausgabe sah im Viewer richtig aus, und das war der einzige Test, den sie je bestehen musste. Die Tests mit dem Attrappen-Modell fanden die Fehler in meinem Code. Der echte Durchlauf fand die Fehler in meinen Annahmen über die Welt: Modellnamen, Schriften, fehlende Werkzeuge. Ich brauchte beides.
+
+## Nachtrag, 8. Dezember 2026
+
+Das meiste, was noch nicht stimmte, ist behoben. Der Text wird jetzt Absatz für Absatz übersetzt und je Stilabschnitt zurückgeschrieben, sodass Fett, Kursiv und Farbe auf den richtigen Wörtern bleiben. Überschriften nutzen die Schriftfamilie des Dokuments oder eine Systemschrift mit denselben Maßen. Bei einem Testdokument derselben Art wie oben kommen Überschriften jetzt fett und in Originalgröße heraus, und die E-Mail-Adresse bleibt unversehrt. Gedrehte Seiten bleiben Vektorgrafik, statt zum Hintergrundbild zu werden, und OCR-Text wird mit der Hintergrundfarbe der Seite abgedeckt statt mit einem weißen Kasten.
+
+Dazu kamen ein Prüfbericht mit Quelle und Übersetzung nebeneinander, der unübersetzte oder geschrumpfte Zeilen markiert, ein Glossar für Begriffe, die bleiben oder sich ändern sollen, und eine lokale Drag-and-drop-Seite.

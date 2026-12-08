@@ -61,3 +61,10 @@ The suite has 374 tests. They run against an in-memory stand-in for the Supabase
 ## What I took from it
 
 A demo only has honest users. The original did what it promised as long as nobody tried anything. The useful question wasn’t “does it work?” but “what does this feature claim?” The QR code claims *this student was in the room*. Then: what would have to be true for that claim to hold? Asking that found more than any amount of clicking through the happy path.
+
+## Update, 8 December 2026
+
+Two things in this post have changed since.
+
+- **Login limits** no longer live in each worker’s memory. The counters are now in a Supabase table that every worker shares. They are keyed by an HMAC of the school number, teacher code or IP address, so the raw value is never stored. If the table can’t be reached, the app falls back to counting in memory and logs a warning instead of failing the login.
+- **The photo sent home** now has a second obstacle. When opening the QR code, a teacher can turn on a location check. The classroom’s position goes into the signed token, and a scan counts only if the student’s phone is within about 150 metres of it, plus the accuracy of both devices. The student’s location isn’t stored.

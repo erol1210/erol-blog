@@ -61,3 +61,10 @@ Test paketinde 374 test var. Supabase istemcisinin bellekte çalışan bir takli
 ## Bundan ne öğrendim
 
 Demoda yalnızca dürüst kullanıcılar vardır. Orijinal uygulama, kimse bir şey denemediği sürece söz verdiğini yapıyordu. Asıl işe yarayan soru “çalışıyor mu?” değil, “bu özellik ne iddia ediyor?” oldu. QR kodun iddiası *bu öğrenci sınıftaydı*. Ardından: bu iddianın doğru olması için neyin doğru olması gerekir? Bu soruyu sormak, sorunsuz senaryoyu ne kadar tıklarsam tıklayayım bulamayacağım şeyleri buldu.
+
+## Güncelleme, 8 Aralık 2026
+
+Bu yazıdaki iki şey o günden beri değişti.
+
+- **Giriş sınırları** artık her worker’ın kendi belleğinde değil. Sayaçlar bütün worker’ların paylaştığı bir Supabase tablosunda duruyor. Anahtar olarak okul numarasının, öğretmen kodunun ya da IP adresinin HMAC’i kullanılıyor; ham değer hiç saklanmıyor. Tabloya ulaşılamazsa uygulama girişi bozmak yerine yeniden bellekte sayıyor ve bir uyarı logluyor.
+- **Eve gönderilen fotoğrafın** önünde artık ikinci bir engel var. Öğretmen QR kodu açarken konum doğrulamasını açabiliyor. Dersliğin konumu imzalı token’a giriyor ve okutma ancak öğrencinin telefonu dersliğe yaklaşık 150 metre artı iki cihazın konum hassasiyeti kadar yakınsa sayılıyor. Öğrencinin konumu saklanmıyor.
