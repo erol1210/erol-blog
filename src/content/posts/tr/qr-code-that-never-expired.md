@@ -68,3 +68,12 @@ Bu yazıdaki iki şey o günden beri değişti.
 
 - **Giriş sınırları** artık her worker’ın kendi belleğinde değil. Sayaçlar bütün worker’ların paylaştığı bir Supabase tablosunda duruyor. Anahtar olarak okul numarasının, öğretmen kodunun ya da IP adresinin HMAC’i kullanılıyor; ham değer hiç saklanmıyor. Tabloya ulaşılamazsa uygulama girişi bozmak yerine yeniden bellekte sayıyor ve bir uyarı logluyor.
 - **Eve gönderilen fotoğrafın** önünde artık ikinci bir engel var. Öğretmen QR kodu açarken konum doğrulamasını açabiliyor. Dersliğin konumu imzalı token’a giriyor ve okutma ancak öğrencinin telefonu dersliğe yaklaşık 150 metre artı iki cihazın konum hassasiyeti kadar yakınsa sayılıyor. Öğrencinin konumu saklanmıyor.
+
+## Güncelleme, 15 Aralık 2026
+
+İkinci bir güvenlik incelemesi iki sorun daha buldu. İkisi de düzeldi.
+
+- **Giriş sınırı öğrenciye karşı kullanılabiliyordu.** Beş yanlış şifre hesabı herkese kilitliyordu. Bir okul numarasını bilen herkes, numaranın sahibini örneğin dersten hemen önce dışarıda bırakabilirdi. Artık beş hatalı deneme, hesabı yalnızca denemelerin geldiği IP adresi için kilitliyor. Ayrı bir sınır da bütün adreslerden gelen hataları birlikte sayıyor ve 30’da duruyor; böylece çok sayıda yerden tahmin etmek de engelleniyor. Yayındaki sürümde IP adresi başına sınır 20’den 100’e çıktı, çünkü bütün bir sınıf aynı adresi paylaşabiliyor.
+- **Excel dışa aktarımı isimlere güveniyordu.** Öğrenciler kayıt olurken adlarını kendileri yazıyor. Dosyayı yazan kütüphane, `=` ile başlayan metni formüle çeviriyor; yani `=HYPERLINK(...)` gibi bir ad, öğretmenin tablosunda çalışan bir formüle dönüşürdü. Artık metin metin olarak kalıyor. Bir test de böyle adları dışa aktarıp dosyada hiç formül olmadığını kontrol ediyor.
+
+İlki, yukarıdaki sorunun benim kendi düzeltmeme sorulmuş hâli: dürüst olmayan biri bu özellikle ne yapabilir?
