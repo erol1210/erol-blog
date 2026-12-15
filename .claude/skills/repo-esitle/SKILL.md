@@ -6,10 +6,8 @@ argument-hint: "[proje adı]"
 
 # Repo eşitleme
 
-**Son eşitleme: 2026-12-08.** İş bitince bu tarihi güncelle. Yalnız tek proje eşitlendiyse tarihi
+**Son eşitleme: 2026-12-15.** İş bitince bu tarihi güncelle. Yalnız tek proje eşitlendiyse tarihi
 değiştirme, altına `<proje>: <tarih>` satırı ekle.
-
-- FF: 2026-12-15
 
 Claude commit atmaz, push etmez, PR açmaz (`AGENTS.md`, Commit rule).
 

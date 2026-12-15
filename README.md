@@ -51,7 +51,8 @@ No image on this site shows real people, real servers or real customer data.
 
 - **Real app · invented data** — the app's own screens, never real people or customer data:
   - ERØL Finance, ERØL Tasks, mePlanner: run locally against a throwaway SQLite database filled by
-    each project's seed script (fictional names, `.example` e-mails).
+    each project's seed script (fictional names, `.example` e-mails). ERØL Tasks:
+    `.claude/skills/repo-esitle/shots/erol-tasks.mjs`.
   - FF: the real React build, with its API answered by an invented, internally consistent fixture set
     (`.claude/skills/repo-esitle/shots/ff.mjs`); the readiness report is FF's own output for its sample files.
   - Treffy: the real Flutter UI built for web from a screenshot-only entry point whose repositories
