@@ -1,0 +1,333 @@
+{
+ "label": "samples",
+ "verdict": "NOT READY",
+ "verdict_reason": "NO_GAPS",
+ "opening_balance": 20000.0,
+ "minimum_cash_buffer": 10000.0,
+ "first_date": "2024-01-02",
+ "last_date": "2024-04-10",
+ "history_days": 100,
+ "rows_by_type": {
+  "CASH_INFLOWS": 26,
+  "CASH_OUTFLOWS": 25,
+  "AR": 8,
+  "AP": 6,
+  "OBLIGATIONS": 5
+ },
+ "balance": {
+  "opening_balance_used": 20000.0,
+  "min": 27300.0,
+  "min_date": "2024-01-05",
+  "median": 140050.0,
+  "max": 254580.0,
+  "end": 254580.0,
+  "days_below_zero": 0,
+  "days_below_buffer": 0,
+  "first_day_below_buffer": null,
+  "below_buffer_episodes": 0
+ },
+ "horizons": [
+  {
+   "horizon_days": 7,
+   "feature_rows": 63,
+   "n_scored": 0,
+   "n_positive": 0,
+   "n_negative": 0,
+   "episodes_in_scored_window": 0,
+   "first_scored_date": null,
+   "is_conclusive": false,
+   "history_days_for_50_100_200": [
+    113,
+    163,
+    263
+   ]
+  },
+  {
+   "horizon_days": 14,
+   "feature_rows": 56,
+   "n_scored": 0,
+   "n_positive": 0,
+   "n_negative": 0,
+   "episodes_in_scored_window": 0,
+   "first_scored_date": null,
+   "is_conclusive": false,
+   "history_days_for_50_100_200": [
+    127,
+    177,
+    277
+   ]
+  },
+  {
+   "horizon_days": 30,
+   "feature_rows": 40,
+   "n_scored": 0,
+   "n_positive": 0,
+   "n_negative": 0,
+   "episodes_in_scored_window": 0,
+   "first_scored_date": null,
+   "is_conclusive": false,
+   "history_days_for_50_100_200": [
+    159,
+    209,
+    309
+   ]
+  }
+ ],
+ "files": [
+  {
+   "file": "ap_sample.csv",
+   "upload_type": "AP",
+   "typed_by": "file name",
+   "rows_read": 6,
+   "rows_used": {
+    "AP": 6
+   },
+   "rows_rejected": {
+    "AP": 0
+   },
+   "duplicates_skipped": {},
+   "errors_by_type": {},
+   "error_examples": [],
+   "mapping": {
+    "supplier_name": "supplier_name",
+    "invoice_date": "invoice_date",
+    "due_date": "due_date",
+    "invoice_amount": "invoice_amount",
+    "paid_amount": "paid_amount",
+    "status": "status"
+   },
+   "uncertain_columns": [],
+   "unmapped_columns": [],
+   "missing_required": {},
+   "synthesized_fields": {},
+   "number_format": {
+    "decimal_separator": ".",
+    "source": "detected",
+    "dot_only": 12,
+    "comma_only": 0,
+    "ambiguous": 0,
+    "examples": {
+     "dot_only": [
+      "4200.00",
+      "3800.00",
+      "5100.00"
+     ]
+    },
+    "problem": null
+   }
+  },
+  {
+   "file": "ar_sample.csv",
+   "upload_type": "AR",
+   "typed_by": "file name",
+   "rows_read": 8,
+   "rows_used": {
+    "AR": 8
+   },
+   "rows_rejected": {
+    "AR": 0
+   },
+   "duplicates_skipped": {},
+   "errors_by_type": {},
+   "error_examples": [],
+   "mapping": {
+    "customer_name": "customer_name",
+    "invoice_date": "invoice_date",
+    "due_date": "due_date",
+    "invoice_amount": "invoice_amount",
+    "paid_amount": "paid_amount",
+    "status": "status"
+   },
+   "uncertain_columns": [],
+   "unmapped_columns": [],
+   "missing_required": {},
+   "synthesized_fields": {},
+   "number_format": {
+    "decimal_separator": ".",
+    "source": "detected",
+    "dot_only": 16,
+    "comma_only": 0,
+    "ambiguous": 0,
+    "examples": {
+     "dot_only": [
+      "25000.00",
+      "12000.00",
+      "18500.00"
+     ]
+    },
+    "problem": null
+   }
+  },
+  {
+   "file": "cash_inflows_sample.csv",
+   "upload_type": "CASH_INFLOWS",
+   "typed_by": "file name",
+   "rows_read": 26,
+   "rows_used": {
+    "CASH_INFLOWS": 26
+   },
+   "rows_rejected": {
+    "CASH_INFLOWS": 0
+   },
+   "duplicates_skipped": {},
+   "errors_by_type": {},
+   "error_examples": [],
+   "mapping": {
+    "transaction_date": "transaction_date",
+    "amount": "amount",
+    "category": "category",
+    "description": "description",
+    "source_reference": "source_reference"
+   },
+   "uncertain_columns": [],
+   "unmapped_columns": [],
+   "missing_required": {},
+   "synthesized_fields": {},
+   "number_format": {
+    "decimal_separator": ".",
+    "source": "detected",
+    "dot_only": 26,
+    "comma_only": 0,
+    "ambiguous": 0,
+    "examples": {
+     "dot_only": [
+      "15000.00",
+      "8500.00",
+      "22000.00"
+     ]
+    },
+    "problem": null
+   }
+  },
+  {
+   "file": "cash_outflows_sample.csv",
+   "upload_type": "CASH_OUTFLOWS",
+   "typed_by": "file name",
+   "rows_read": 25,
+   "rows_used": {
+    "CASH_OUTFLOWS": 25
+   },
+   "rows_rejected": {
+    "CASH_OUTFLOWS": 0
+   },
+   "duplicates_skipped": {},
+   "errors_by_type": {},
+   "error_examples": [],
+   "mapping": {
+    "transaction_date": "transaction_date",
+    "amount": "amount",
+    "category": "category",
+    "description": "description",
+    "source_reference": "source_reference"
+   },
+   "uncertain_columns": [],
+   "unmapped_columns": [],
+   "missing_required": {},
+   "synthesized_fields": {},
+   "number_format": {
+    "decimal_separator": ".",
+    "source": "detected",
+    "dot_only": 25,
+    "comma_only": 0,
+    "ambiguous": 0,
+    "examples": {
+     "dot_only": [
+      "4200.00",
+      "12000.00",
+      "3500.00"
+     ]
+    },
+    "problem": null
+   }
+  },
+  {
+   "file": "obligations_sample.csv",
+   "upload_type": "OBLIGATIONS",
+   "typed_by": "file name",
+   "rows_read": 5,
+   "rows_used": {
+    "OBLIGATIONS": 5
+   },
+   "rows_rejected": {
+    "OBLIGATIONS": 0
+   },
+   "duplicates_skipped": {},
+   "errors_by_type": {},
+   "error_examples": [],
+   "mapping": {
+    "obligation_type": "obligation_type",
+    "description": "description",
+    "recurrence": "recurrence",
+    "next_due_date": "next_due_date",
+    "amount": "amount"
+   },
+   "uncertain_columns": [],
+   "unmapped_columns": [],
+   "missing_required": {},
+   "synthesized_fields": {},
+   "number_format": {
+    "decimal_separator": ".",
+    "source": "detected",
+    "dot_only": 5,
+    "comma_only": 0,
+    "ambiguous": 0,
+    "examples": {
+     "dot_only": [
+      "3500.00",
+      "12000.00",
+      "3000.00"
+     ]
+    },
+    "problem": null
+   }
+  }
+ ],
+ "issues": [
+  {
+   "severity": "BLOCKER",
+   "code": "NO_GAPS",
+   "message": "The balance never falls below the buffer of 10,000.00. With no cash-tight period there is nothing to learn or to score. Check the buffer and the opening balance."
+  },
+  {
+   "severity": "WARNING",
+   "code": "NOT_PSEUDONYMISED",
+   "message": "AR: 8 distinct customer name(s) are not codes like C0001 or S0001. If these are real names, run scripts/pseudonymise.py at the company first (they are not shown here)."
+  },
+  {
+   "severity": "WARNING",
+   "code": "NOT_PSEUDONYMISED",
+   "message": "AP: 4 distinct supplier name(s) are not codes like C0001 or S0001. If these are real names, run scripts/pseudonymise.py at the company first (they are not shown here)."
+  },
+  {
+   "severity": "WARNING",
+   "code": "SHORT_HISTORY",
+   "message": "100 days of history; the request is at least 12 months, ideally 24."
+  },
+  {
+   "severity": "NOTE",
+   "code": "TYPE_INFERRED",
+   "message": "ap_sample.csv: read as AP (from its file name). Confirm."
+  },
+  {
+   "severity": "NOTE",
+   "code": "TYPE_INFERRED",
+   "message": "ar_sample.csv: read as AR (from its file name). Confirm."
+  },
+  {
+   "severity": "NOTE",
+   "code": "TYPE_INFERRED",
+   "message": "cash_inflows_sample.csv: read as CASH_INFLOWS (from its file name). Confirm."
+  },
+  {
+   "severity": "NOTE",
+   "code": "TYPE_INFERRED",
+   "message": "cash_outflows_sample.csv: read as CASH_OUTFLOWS (from its file name). Confirm."
+  },
+  {
+   "severity": "NOTE",
+   "code": "TYPE_INFERRED",
+   "message": "obligations_sample.csv: read as OBLIGATIONS (from its file name). Confirm."
+  }
+ ],
+ "markdown": ""
+}

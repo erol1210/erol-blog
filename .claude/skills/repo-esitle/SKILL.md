@@ -9,6 +9,8 @@ argument-hint: "[proje adı]"
 **Son eşitleme: 2026-12-08.** İş bitince bu tarihi güncelle. Yalnız tek proje eşitlendiyse tarihi
 değiştirme, altına `<proje>: <tarih>` satırı ekle.
 
+- FF: 2026-12-15
+
 Claude commit atmaz, push etmez, PR açmaz (`AGENTS.md`, Commit rule).
 
 ## Kurallar (Erol, 8 Ara 2026)
@@ -34,7 +36,8 @@ Claude commit atmaz, push etmez, PR açmaz (`AGENTS.md`, Commit rule).
 4. **Görüntü.** Nasıl çekildiği proje proje `README.md`, "Project images" bölümünde. Uygulama yerelde,
    uydurma veriyle çalışır; canlı veritabanına bağlanılmaz. Eski görüntüyle aynı boyut kullanılır.
    Çekim betiği `.claude/skills/repo-esitle/shots/<proje-id>.mjs` olarak saklanır ki bir dahaki sefere
-   baştan yazılmasın. Yöntem değiştiyse README de güncellenir.
+   baştan yazılmasın; tarayıcı ve yerel sunucu yardımcıları `shots/browser.mjs`'te, örnek `shots/ff.mjs`.
+   Görünen her sayı aynı uydurma veriden hesaplanır, elle yazılmaz. Yöntem değiştiyse README de güncellenir.
    Bir görseli silmeden önce yazılarda kullanılıyor mu bak.
 5. **Doğrula.** `npm run build`, `node .claude/skills/yeni-yazi/check-posts.mjs`, sonra Work sayfasını
    üç dilde aç; yeni görüntüleri tek tek gözle kontrol et (gerçek ad ya da adres kalmasın).
