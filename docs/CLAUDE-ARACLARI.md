@@ -24,6 +24,11 @@ skill dosyalarına bakıldı. Yıldız sayıları 15 Ara 2026, GitHub API.
 | Astro hızlı değişiyor | 1 haftada 7.4.14 → 7.5.1 | Astro Docs MCP |
 | PR'larda kontrol çalışmıyor | Tek iş akışı `main`'e push'ta | Araç gerekmez, kısa bir iş akışı |
 
+**15 Aralık 2026, sonradan kapatılanlar:** yazı başına paylaşım görseli, JSON-LD ve `x-default`, PR
+kontrolü (`check.yml`), FF ekran görüntüsü betiği (diğer projelerinki sıraları gelince). Ölçüm de yapıldı:
+dört sayfa türünde Lighthouse erişilebilirlik, iyi uygulama ve SEO puanı 100; Work sayfasında yüklenirken
+içerik kayıyordu (telefon boyutunda CLS yaklaşık 0,2), düzeltildi (0,001).
+
 Zaten iyi olanlar: sayfa başına tek `h1`, başlık atlaması yok, `alt` metni eksik görsel yok,
 83 iç adreste kırık link yok.
 
