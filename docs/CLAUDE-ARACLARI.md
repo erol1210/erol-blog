@@ -1,7 +1,16 @@
 # Claude Code araç raporu: erol-blog (15 Ara 2026)
 
 Resmi pazar (316 plugin, ad ve açıklama düzeyinde) ve topluluk kaynakları tarandı. Öne çıkanların
-skill dosyalarına bakıldı. Yıldız sayıları 15 Ara 2026, GitHub API. Bu taramada hiçbir şey kurulmadı.
+skill dosyalarına bakıldı. Yıldız sayıları 15 Ara 2026, GitHub API.
+
+## Kurulanlar (15 Ara 2026)
+
+| Ne | Nerede |
+|---|---|
+| `yeni-yazi`, `repo-esitle` | Repo, `.claude/skills/` |
+| Astro Docs MCP, `web-quality-skills`, `chrome-devtools-mcp` | Erol'un PC'si, yalnız bu proje (local) |
+
+`chrome-devtools-mcp` için kullanım istatistiği `.claude/settings.local.json` içinde kapatıldı.
 
 ## Önce: blogda neyin işe yarayacağı
 
