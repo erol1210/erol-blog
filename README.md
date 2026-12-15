@@ -39,6 +39,12 @@ Every post gets a drawing generated from SHA-256 of its file name, walked by the
 "drunken bishop" algorithm OpenSSH uses for key randomart (`src/lib/fingerprint.ts`).
 Renaming a post's file changes its drawing; editing its title does not.
 
+Each published post also has a share image per language, `public/og/<lang>/<slug>.png`, drawn from the
+built page: run `npm run build`, then `node .claude/skills/yeni-yazi/og.mjs <slug>` (needs Chrome), then
+build again. Do this for a new post and when a title or date changes. Other pages use `public/og.png`.
+
+Pull requests run the build and compare the three languages (`.github/workflows/check.yml`).
+
 ## Project images (`src/assets/work/`)
 
 No image on this site shows real people, real servers or real customer data.
@@ -46,7 +52,8 @@ No image on this site shows real people, real servers or real customer data.
 - **Real app · invented data** — the app's own screens, never real people or customer data:
   - ERØL Finance, ERØL Tasks, mePlanner: run locally against a throwaway SQLite database filled by
     each project's seed script (fictional names, `.example` e-mails).
-  - FF: the real React build, with its API answered by an invented, internally consistent fixture set.
+  - FF: the real React build, with its API answered by an invented, internally consistent fixture set
+    (`.claude/skills/repo-esitle/shots/ff.mjs`); the readiness report is FF's own output for its sample files.
   - Treffy: the real Flutter UI built for web from a screenshot-only entry point whose repositories
     return in-memory sample data; it never talks to Supabase.
   - QR Yoklama: the rewritten app run locally on the in-memory Supabase stand-in from its test suite

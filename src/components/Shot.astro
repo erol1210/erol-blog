@@ -22,8 +22,8 @@ const phone = shot.frame === 'phone';
   <Image
     src={shot.src}
     alt={shot.alt[lang]}
-    widths={phone ? [280, 420] : [640, 960, 1440]}
-    sizes={phone ? '(max-width: 700px) 46vw, 280px' : '(max-width: 900px) 100vw, 860px'}
+    widths={phone ? [280, 420] : [640, 800, 1120, 1440]}
+    sizes={phone ? '(max-width: 700px) 46vw, 280px' : '(max-width: 900px) 92vw, 860px'}
     format="webp"
     quality={82}
     loading={eager ? 'eager' : 'lazy'}

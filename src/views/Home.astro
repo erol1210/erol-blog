@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Fingerprint from '../components/Fingerprint.astro';
 import { fingerprint } from '../lib/fingerprint';
 import { postsIn, postHref, readingMinutes } from '../lib/posts';
-import { LANGS, formatDate, isoDate, langPath, t, type Lang } from '../i18n';
+import { LANGS, SITE, formatDate, isoDate, langPath, t, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -14,9 +14,17 @@ const posts = await postsIn(lang);
 const explainer = posts.find((p) => p.slug === 'every-post-has-a-fingerprint');
 const ascii = fingerprint('erol').ascii;
 const alternates = Object.fromEntries(LANGS.map((l) => [l, langPath(l)]));
+const jsonLd = {
+  '@type': 'WebSite',
+  name: SITE.wordmark,
+  description: s.siteDescription,
+  url: new URL(langPath(lang), Astro.site).href,
+  inLanguage: lang,
+  author: { '@type': 'Person', name: SITE.author, sameAs: [SITE.github, SITE.linkedin] },
+};
 ---
 
-<Base lang={lang} nav="writing" alternates={alternates}>
+<Base lang={lang} nav="writing" alternates={alternates} jsonLd={jsonLd}>
   <section class="hero wrap">
     <h1 class="lead">{s.heroLead}</h1>
     <div class="plot">

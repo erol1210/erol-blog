@@ -24,6 +24,7 @@ import ff2 from '../assets/work/ff-2.png';
 import ff3 from '../assets/work/ff-3.png';
 import ff4 from '../assets/work/ff-4.png';
 import ffReadiness from '../assets/work/ff-readiness.png';
+import ffUsers from '../assets/work/ff-users.png';
 import treffy1 from '../assets/work/treffy-1.png';
 import treffy2 from '../assets/work/treffy-2.png';
 import treffy3 from '../assets/work/treffy-3.png';
@@ -302,11 +303,15 @@ export const projects: Project[] = [
         'Readiness check before an import: the files are read as an upload would read them, nothing is stored, and the verdict says why the history cannot support an evaluation yet.',
         'Bereitschaftsprüfung vor dem Import: Die Dateien werden gelesen wie beim Hochladen, gespeichert wird nichts, und das Urteil sagt, warum die Historie noch keine Auswertung trägt.',
         'İçe aktarmadan önce hazırlık kontrolü: dosyalar yüklemedeki gibi okunur, hiçbir şey kaydedilmez; karar, geçmişin neden henüz bir değerlendirmeyi taşımadığını söyler.'),
+      s(ffUsers, 'browser', 'localhost:5173/users',
+        'Users page: an admin sees every company, a member only the ones ticked, and a deactivated user stays in the list.',
+        'Benutzerseite: Admins sehen alle Unternehmen, Mitglieder nur die angehakten; wer deaktiviert ist, bleibt in der Liste.',
+        'Kullanıcılar sayfası: yönetici bütün şirketleri, üye yalnızca işaretlenenleri görür; devre dışı bırakılan kullanıcı listede kalır.'),
     ],
     text: {
-      en: 'Liquidity-gap forecasting for small businesses: financial CSVs go into PostgreSQL, a classifier predicts cash shortfalls, a React UI explains why. Ships as a Docker stack, reads Turkish number and date formats, and checks a company’s files before anything is imported.',
-      de: 'Liquiditätsprognose für KMU: Finanz-CSVs landen in PostgreSQL, ein Klassifikator sagt Engpässe voraus, eine React-Oberfläche erklärt warum. Läuft als Docker-Stack, liest türkische Zahlen- und Datumsformate und prüft die Dateien eines Unternehmens, bevor etwas importiert wird.',
-      tr: 'KOBİ’ler için nakit açığı tahmini: finansal CSV’ler PostgreSQL’e girer, bir sınıflandırıcı nakit sıkışmasını öngörür, React arayüzü nedenini açıklar. Docker ile kurulur, Türkçe sayı ve tarih biçimlerini okur, bir şirketin dosyalarını içe aktarmadan önce denetler.',
+      en: 'Liquidity-gap forecasting for small businesses: financial CSVs go into PostgreSQL, a classifier predicts cash shortfalls, a React UI explains why. Ships as a Docker stack, reads Turkish number and date formats, and checks a company’s files before anything is imported. An admin decides which companies each user can see.',
+      de: 'Liquiditätsprognose für KMU: Finanz-CSVs landen in PostgreSQL, ein Klassifikator sagt Engpässe voraus, eine React-Oberfläche erklärt warum. Läuft als Docker-Stack, liest türkische Zahlen- und Datumsformate und prüft die Dateien eines Unternehmens, bevor etwas importiert wird. Admins legen fest, wer welche Unternehmen sieht.',
+      tr: 'KOBİ’ler için nakit açığı tahmini: finansal CSV’ler PostgreSQL’e girer, bir sınıflandırıcı nakit sıkışmasını öngörür, React arayüzü nedenini açıklar. Docker ile kurulur, Türkçe sayı ve tarih biçimlerini okur, bir şirketin dosyalarını içe aktarmadan önce denetler. Hangi kullanıcının hangi şirketi göreceğine yönetici karar verir.',
     },
   },
   {

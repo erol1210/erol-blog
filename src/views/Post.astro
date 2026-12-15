@@ -1,10 +1,11 @@
 ---
+import { existsSync } from 'node:fs';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Fingerprint from '../components/Fingerprint.astro';
 import { fingerprint } from '../lib/fingerprint';
 import { editionsOf, readingMinutes, type Post } from '../lib/posts';
-import { LANGS, LANG_NAME, formatDate, isoDate, langPath, t } from '../i18n';
+import { LANGS, LANG_NAME, SITE, formatDate, isoDate, langPath, t, withBase } from '../i18n';
 
 interface Props {
   post: Post;
@@ -16,9 +17,25 @@ const { Content } = await render(post);
 const editions = await editionsOf(slug);
 const others = LANGS.filter((l) => l !== lang && editions[l]);
 const hex = fingerprint(slug).hex;
+
+// Drawn by .claude/skills/yeni-yazi/og.mjs. A draft may not have one yet and then uses the site's image.
+const ogPath = `/og/${lang}/${slug}.png`;
+const image = existsSync(`public${ogPath}`) ? { path: ogPath, alt: `${post.data.title} — ${SITE.wordmark}` } : undefined;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const jsonLd = {
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: isoDate(post.data.date),
+  inLanguage: lang,
+  keywords: post.data.tags,
+  url: absolute(editions[lang]!),
+  image: absolute(withBase(image?.path ?? '/og.png')),
+  author: { '@type': 'Person', name: SITE.author, url: absolute(langPath(lang, 'about')) },
+};
 ---
 
-<Base lang={lang} title={post.data.title} description={post.data.description} alternates={editions} type="article">
+<Base lang={lang} title={post.data.title} description={post.data.description} alternates={editions} type="article" image={image} jsonLd={jsonLd}>
   <article class="post wrap">
     <header class="head">
       <a class="back label" href={langPath(lang)}>← {s.backToWriting}</a>
@@ -36,7 +53,7 @@ const hex = fingerprint(slug).hex;
           {post.data.tags.length > 0 && (
             <>
               <span aria-hidden="true">/</span>
-              {post.data.tags.join(' · ')}
+              <span lang="en">{post.data.tags.join(' · ')}</span>
             </>
           )}
         </p>

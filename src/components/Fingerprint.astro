@@ -61,7 +61,10 @@ const aria = label ?? `Visual fingerprint of “${seed}”`;
     stroke-linejoin: round;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1;
+    /* With non-scaling-stroke Chrome measures dashes before the drawing is scaled up, so a dash of 1
+       covers only part of a large drawing. 6 is more than any size on this site needs. */
+    --dash: 6;
+    stroke-dasharray: var(--dash);
     stroke-dashoffset: 0;
   }
   .fp-stops circle {
@@ -77,6 +80,7 @@ const aria = label ?? `Visual fingerprint of “${seed}”`;
     fill: var(--pen);
   }
   .fp--thumb .fp-line {
+    --dash: 1;
     stroke-width: 1.25px;
   }
   .fp--hero .fp-line {
@@ -103,7 +107,7 @@ const aria = label ?? `Visual fingerprint of “${seed}”`;
 
   @keyframes fp-draw {
     from {
-      stroke-dashoffset: 1;
+      stroke-dashoffset: var(--dash);
     }
     to {
       stroke-dashoffset: 0;

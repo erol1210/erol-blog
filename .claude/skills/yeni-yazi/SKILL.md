@@ -53,7 +53,10 @@ Yazı tarihli bir hikâyedir, baştan yazılmaz. Yanlış hâle gelen bilgi düz
 
 1. `node .claude/skills/yeni-yazi/check-posts.mjs`: üç dilin dosya, tarih, taslak durumu, etiket sayısı,
    başlık, kod, bağlantı ve görsel eşitliği. Anlamı denetlemez; sayıları ve adları üç metinde kendin karşılaştır.
-2. `npm run build`.
+2. `npm run build`, sonra `node .claude/skills/yeni-yazi/og.mjs <slug>`, sonra yeniden `npm run build`.
+   Üç dilin paylaşım görselini `public/og/` altına çizer; üçüne de bak. Taslak derlemeye girmediği için
+   bu adım `draft` satırı silindikten sonra yapılır. Yayımlanmış bir yazının başlığı ya da tarihi
+   değişirse yeniden çalıştır: `check-posts.mjs` yalnız eksik görseli yakalar, eskimişi yakalamaz.
 3. `npx astro dev --background` ile yazıyı üç dilde aç, açık ve koyu temada bak. Sonra `npx astro dev stop`.
 
 ## Teslim
@@ -62,7 +65,7 @@ Ne yazıldığını, neyin doğrulanmadığını ve commit'i ver (PowerShell 5.1
 
 ```powershell
 git switch -c post-<slug>
-git add src/content/posts src/assets/work
+git add src/content/posts src/assets/work public/og
 git commit -m "Add post: <title>"
 git push -u origin post-<slug>
 gh pr create --title "Add post: <title>" --body "<one sentence>"
