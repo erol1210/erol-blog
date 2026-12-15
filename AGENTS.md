@@ -8,6 +8,17 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Commit rule
+
+- Claude never commits, pushes, opens or merges a pull request in this repo. Erol does it himself.
+- No `Co-Authored-By: Claude` line in commit messages and no "Generated with Claude Code" line in pull
+  requests. Claude never appears as an author or co-author of a commit.
+- When a change is ready, Claude leaves it uncommitted in the working tree and hands over the commit:
+  the suggested message and the exact git commands, written for Windows PowerShell 5.1 (no `&&`).
+  A session without access to this working tree hands over a patch file instead.
+
+`.claude/settings.json` backs this rule: attribution is empty, and commit, push and PR commands are denied.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
