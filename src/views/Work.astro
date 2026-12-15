@@ -38,6 +38,8 @@ const techs = techIndex(projects);
       </ul>
       <p class="shown label" aria-live="polite" data-template={s.techShown}></p>
     </nav>
+    {/* Shown while the page is still being parsed, so it does not push the projects down later. */}
+    <script is:inline>document.getElementById('techs').hidden = false;</script>
   </header>
 
   <ol class="projects wrap" role="list">
@@ -51,7 +53,7 @@ const techs = techIndex(projects);
           <div class="copy">
             <div class="mark" aria-hidden="true"><Fingerprint seed={p.id} variant="thumb" /></div>
             <h2>{p.name}</h2>
-            <p class="stack label">{p.stack}</p>
+            <p class="stack label" lang="en">{p.stack}</p>
             <p class="what">{p.text[lang]}</p>
             {p.contribution && <p class="by">{p.contribution.role[lang]}</p>}
             <p class="meta">
@@ -108,7 +110,6 @@ const techs = techIndex(projects);
   }
 
   if (nav) {
-    nav.hidden = false;
     for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.tech ?? '', true));
     more?.addEventListener('click', () => {
       expand();

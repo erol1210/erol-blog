@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { LANGS, LANG_LABEL, LANG_NAME, SITE, langPath, t, withBase, type Lang } from '../i18n';
+import { DEFAULT_LANG, LANGS, LANG_LABEL, LANG_NAME, SITE, langPath, t, withBase, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -10,9 +10,13 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
   nav?: 'writing' | 'work' | 'cv' | 'about';
   type?: 'website' | 'article';
+  /** Share image, 1200×630, as a path under public/. */
+  image?: { path: string; alt: string };
+  /** schema.org description of the page. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { lang, title, description, alternates = {}, nav, type = 'website' } = Astro.props;
+const { lang, title, description, alternates = {}, nav, type = 'website', image, jsonLd } = Astro.props;
 const s = t(lang);
 const pageTitle = title ? `${title} — ${SITE.wordmark}` : s.siteTitle;
 const desc = description ?? s.siteDescription;
@@ -20,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const altHref = (l: Lang) => alternates[l] ?? langPath(l);
 const rssHref = langPath(lang, 'rss.xml').replace(/\/$/, '');
 const LOCALE: Record<Lang, string> = { en: 'en_US', de: 'de_DE', tr: 'tr_TR' };
-const ogImage = new URL(withBase('/og.png'), Astro.site);
+const ogImage = new URL(withBase(image?.path ?? '/og.png'), Astro.site);
 ---
 
 <!doctype html>
@@ -34,6 +38,9 @@ const ogImage = new URL(withBase('/og.png'), Astro.site);
     {LANGS.filter((l) => alternates[l]).map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(alternates[l]!, Astro.site)} />
     ))}
+    {alternates[DEFAULT_LANG] && (
+      <link rel="alternate" hreflang="x-default" href={new URL(alternates[DEFAULT_LANG], Astro.site)} />
+    )}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={pageTitle} href={rssHref} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
@@ -48,10 +55,17 @@ const ogImage = new URL(withBase('/og.png'), Astro.site);
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={s.ogAlt} />
+    <meta property="og:image:alt" content={image?.alt ?? s.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#e4e2ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#13101e" media="(prefers-color-scheme: dark)" />
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replaceAll('<', '\\u003c')}
+      />
+    )}
     <script is:inline>
       try {
         const saved = localStorage.getItem('theme');

@@ -1,4 +1,5 @@
-// Compares the EN/DE/TR editions of every post. Read-only. Exit code 1 if they differ.
+// Compares the EN/DE/TR editions of every post and checks that published ones have a share image.
+// Read-only. Exit code 1 if something is wrong.
 // Usage: node .claude/skills/yeni-yazi/check-posts.mjs [posts-folder]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,6 +57,10 @@ for (const f of all) {
     if (new Set(shapes.map(([, s]) => s[key])).size > 1) {
       problems.push(`${f}: ${key} differs (${shapes.map(([l, s]) => `${l}: ${s[key] === '' ? '-' : s[key]}`).join(' | ')})`);
     }
+  }
+  for (const [l, s] of shapes) {
+    const image = `public/og/${l}/${f.replace(/\.md$/, '.png')}`;
+    if (!s.draft && !fs.existsSync(image)) problems.push(`${f}: no share image, run og.mjs (${image})`);
   }
 }
 
