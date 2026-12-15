@@ -68,3 +68,12 @@ Two things in this post have changed since.
 
 - **Login limits** no longer live in each worker’s memory. The counters are now in a Supabase table that every worker shares. They are keyed by an HMAC of the school number, teacher code or IP address, so the raw value is never stored. If the table can’t be reached, the app falls back to counting in memory and logs a warning instead of failing the login.
 - **The photo sent home** now has a second obstacle. When opening the QR code, a teacher can turn on a location check. The classroom’s position goes into the signed token, and a scan counts only if the student’s phone is within about 150 metres of it, plus the accuracy of both devices. The student’s location isn’t stored.
+
+## Update, 15 December 2026
+
+A second security review found two more problems. Both are fixed.
+
+- **The login limit could be turned against a student.** Five wrong passwords locked the account for everyone. Anyone who knew a school number could lock its owner out, for example just before a lesson. Five failures now block the account only for the IP address they came from. A separate limit of 30 counts the failures from all addresses together, so guessing from many places still gets stopped. On the hosted version the limit per IP address is now 100 instead of 20, because a whole classroom can share one address.
+- **The Excel export trusted names.** Students type their own name when they register. The library that writes the file turns text starting with `=` into a formula, so a name like `=HYPERLINK(...)` would have become a live formula in the teacher’s spreadsheet. Text now stays text, and a test exports names like that and checks that the file contains no formula.
+
+The first one is the same question as before, asked of my own fix: what could someone do with this feature if they weren’t honest?

@@ -60,3 +60,20 @@ Alles passiert beim Build. Für die Zeichnungen läuft kein JavaScript im Browse
 ## Warum der Aufwand
 
 Eine Blog-Übersicht ist eine Liste von Titeln, die alle gleich aussehen. Ein Fingerabdruck gibt jedem Text ein Gesicht, ohne dass ich ein Stockfoto suchen muss, und dieses Gesicht ist ehrlich: berechnet, einzigartig und in zehn Jahren noch genauso.
+
+## Nachtrag, 15. Dezember 2026
+
+„Eine durchgehende Linie“ stimmte im ersten Monat nicht. Auf der Startseite und am Anfang jedes Textes fehlte etwa die Hälfte der Linie. Die Punkte waren alle da, aber durch manche lief keine Linie. Vollständig waren nur die kleinen Zeichnungen in den Listen.
+
+Die Linie zeichnet sich beim Öffnen der Seite selbst. Der übliche Trick dafür: Man gibt dem Pfad mit `pathLength="1"` die Länge 1, macht ihn zu einem einzigen Strich dieser Länge und schiebt den Strich ins Bild:
+
+```css
+.fp-line {
+  vector-effect: non-scaling-stroke; /* same thin line at every size */
+  stroke-dasharray: 1;               /* one dash, as long as the whole path */
+}
+```
+
+Die beiden Regeln vertragen sich nicht. Mit `non-scaling-stroke` berechnet Chrome die Länge des Strichs, bevor die Zeichnung vergrößert wird, und legt ihn danach auf die vergrößerte Linie. Auf der Startseite ist die Zeichnung fast viermal so groß wie im Original, also deckte der Strich nur etwa ein Viertel des Weges ab. Dann kam eine gleich lange Lücke, noch ein Strich und noch eine Lücke. Bei den kleinen, verkleinerten Zeichnungen war der Strich länger als die Linie, dort fehlte nichts.
+
+Die Korrektur ist eine einzige Zahl: Der Strich ist jetzt 6 statt 1 lang, mehr als jede Zeichnung hier braucht. Aufgefallen ist es mir erst, als ich für jeden Text ein Vorschaubild gemacht und eines davon genau genug angesehen habe, um mich über einen einzelnen freischwebenden Punkt zu wundern. Der Weg selbst war immer richtig, der Fingerabdruck auch. Nur der Stift hob zwischendurch vom Papier ab.

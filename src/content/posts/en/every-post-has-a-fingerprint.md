@@ -60,3 +60,20 @@ Everything happens at build time. There is no JavaScript involved in drawing the
 ## Why bother
 
 A blog index is a list of titles that all look alike. A fingerprint gives each post a face without me having to find a stock photo for it, and the face is honest: it is computed, it is unique, and it will look the same in ten years.
+
+## Update, 15 December 2026
+
+“One continuous pen line” was not true for the first month. On the home page and at the top of every post, about half of the line was missing. The dots were all there, but some of them had no line running through them. Only the small drawings in the lists were complete.
+
+The line draws itself when the page opens. The usual trick for that is to give the path a length of 1 with `pathLength="1"`, make it a single dash of that length and slide the dash into view:
+
+```css
+.fp-line {
+  vector-effect: non-scaling-stroke; /* same thin line at every size */
+  stroke-dasharray: 1;               /* one dash, as long as the whole path */
+}
+```
+
+The two rules don’t get along. With `non-scaling-stroke`, Chrome works out the length of the dash before the drawing is scaled up, then lays it along the line after scaling. On the home page the drawing is almost four times its original size, so the dash covered about a quarter of the walk. Then came a gap of the same length, another dash and another gap. In the small drawings, which are scaled down, the dash was longer than the line and nothing was missing.
+
+The fix is one number: the dash is now 6 instead of 1, longer than any drawing here needs. I only noticed while making a preview image for each post, when I looked at one of them closely enough to wonder why a dot was floating on its own. The walk itself was always right, and so was the fingerprint. Only the pen kept lifting off the paper.

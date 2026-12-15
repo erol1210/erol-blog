@@ -60,3 +60,20 @@ Her şey derleme sırasında oluyor. Bu çizimler için tarayıcıda hiç JavaSc
 ## Neden uğraşayım
 
 Bir blog dizini, hepsi birbirine benzeyen başlıklardan oluşan bir listedir. Parmak izi, her yazıya stok fotoğraf aramama gerek kalmadan bir yüz veriyor; üstelik bu yüz dürüst: hesaplanmış, benzersiz ve on yıl sonra da aynı görünecek.
+
+## Güncelleme, 15 Aralık 2026
+
+"Tek, kesintisiz bir kalem çizgisi" ilk bir ay boyunca doğru değildi. Ana sayfada ve her yazının başında çizginin yaklaşık yarısı eksikti. Noktaların hepsi yerindeydi ama bazılarının içinden çizgi geçmiyordu. Yalnızca listelerdeki küçük çizimler tamdı.
+
+Sayfa açılınca çizgi kendi kendini çiziyor. Bunun bilinen yolu şu: `pathLength="1"` ile yola 1 uzunluğunu verirsin, onu bu uzunlukta tek bir kesik çizgi yaparsın ve bu çizgiyi kaydırarak görünür hâle getirirsin:
+
+```css
+.fp-line {
+  vector-effect: non-scaling-stroke; /* same thin line at every size */
+  stroke-dasharray: 1;               /* one dash, as long as the whole path */
+}
+```
+
+Bu iki kural birbiriyle anlaşamıyor. `non-scaling-stroke` varken Chrome, kesik çizginin uzunluğunu çizim büyütülmeden önce hesaplıyor, sonra onu büyütülmüş çizginin üzerine yerleştiriyor. Ana sayfada çizim özgün boyutunun neredeyse dört katı; bu yüzden çizgi yürüyüşün yalnızca dörtte birini kaplıyordu. Ardından aynı uzunlukta bir boşluk, bir çizgi daha ve bir boşluk daha geliyordu. Küçültülmüş çizimlerde ise kesik çizgi yoldan uzun kalıyordu, orada eksik yoktu.
+
+Düzeltme tek bir sayı: uzunluk artık 1 değil 6, yani buradaki her çizime yetecek kadar. Bunu ancak her yazı için bir önizleme görseli hazırlarken fark ettim; birine, boşlukta duran bir noktayı merak edecek kadar yakından bakmıştım. Yürüyüşün kendisi hep doğruydu, parmak izi de öyle. Yalnızca kalem arada bir kâğıttan kalkıyordu.

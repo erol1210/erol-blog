@@ -68,3 +68,12 @@ Zwei Dinge in diesem Beitrag haben sich seitdem geändert.
 
 - **Die Login-Grenzen** liegen nicht mehr im Speicher jedes einzelnen Workers. Die Zähler stehen jetzt in einer Supabase-Tabelle, die alle Worker teilen. Als Schlüssel dient ein HMAC der Matrikelnummer, des Lehrkraft-Codes oder der IP-Adresse, der Rohwert wird also nie gespeichert. Ist die Tabelle nicht erreichbar, zählt die App wieder im Speicher und schreibt eine Warnung ins Log, statt den Login scheitern zu lassen.
 - **Das Foto, das nach Hause geschickt wird,** hat jetzt ein zweites Hindernis. Beim Öffnen des QR-Codes kann die Lehrkraft eine Standortprüfung einschalten. Die Position des Raums wandert in das signierte Token, und ein Scan zählt nur, wenn das Handy der Person höchstens etwa 150 Meter davon entfernt ist, plus die Genauigkeit beider Geräte. Der Standort der Studierenden wird nicht gespeichert.
+
+## Nachtrag, 15. Dezember 2026
+
+Eine zweite Sicherheitsprüfung hat zwei weitere Probleme gefunden. Beide sind behoben.
+
+- **Die Login-Grenze ließ sich gegen Studierende richten.** Fünf falsche Passwörter sperrten das Konto für alle. Wer eine Matrikelnummer kannte, konnte die Person dahinter aussperren, zum Beispiel kurz vor einer Stunde. Fünf Fehlversuche sperren das Konto jetzt nur noch für die IP-Adresse, von der sie kamen. Eine eigene Grenze von 30 zählt die Fehlversuche aller Adressen zusammen, sodass auch Raten von vielen Orten aus gestoppt wird. In der gehosteten Version liegt die Grenze pro IP-Adresse jetzt bei 100 statt 20, weil sich ein ganzer Kursraum eine Adresse teilen kann.
+- **Der Excel-Export vertraute den Namen.** Studierende tippen ihren Namen bei der Registrierung selbst ein. Die Bibliothek, die die Datei schreibt, macht aus Text, der mit `=` beginnt, eine Formel. Ein Name wie `=HYPERLINK(...)` wäre in der Tabelle der Lehrkraft also zur aktiven Formel geworden. Text bleibt jetzt Text, und ein Test exportiert solche Namen und prüft, dass die Datei keine Formel enthält.
+
+Das erste Problem ist dieselbe Frage wie zuvor, nur an meine eigene Korrektur gestellt: Was könnte jemand mit dieser Funktion anfangen, der nicht ehrlich ist?
