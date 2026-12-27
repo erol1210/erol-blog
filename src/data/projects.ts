@@ -229,9 +229,9 @@ export const projects: Project[] = [
         'Plugin yönetimi: amaca göre gruplanmış aç/kapa ve ayarlar, tek yeniden başlatmayla uygulanır.'),
     ],
     text: {
-      en: 'Web admin and moderation panel for a Squad game server community, built on SquadJS: players, bans, live events, and a live map fed by sqreader. Weekly reports pick a player of the week and draw a card to share.',
-      de: 'Web-Admin- und Moderationspanel für eine Squad-Gameserver-Community, gebaut auf SquadJS: Spieler, Banns, Live-Ereignisse und eine Live-Karte, die von sqreader gespeist wird. Wochenberichte küren eine Spielerin oder einen Spieler der Woche und zeichnen eine Karte zum Teilen.',
-      tr: 'Bir Squad oyun sunucusu topluluğu için web yönetim ve moderasyon paneli, SquadJS üzerine: oyuncular, banlar, canlı olaylar ve verisini sqreader’dan alan canlı harita. Haftalık raporlar haftanın oyuncusunu seçip paylaşılacak bir kart çizer.',
+      en: 'Web admin and moderation panel for a Squad game server community, built on SquadJS: players, bans, live events, and a live map fed by sqreader, with a 3D view. A moderation report jumps to that moment in the match replay, and a complaint opens the match it was made in. Weekly reports pick a player of the week and draw a card to share.',
+      de: 'Web-Admin- und Moderationspanel für eine Squad-Gameserver-Community, gebaut auf SquadJS: Spieler, Banns, Live-Ereignisse und eine Live-Karte, die von sqreader gespeist wird, auch in 3D. Eine Moderationsmeldung springt im Match-Replay genau zu diesem Moment, eine Beschwerde öffnet das Match, in dem sie eingereicht wurde. Wochenberichte küren eine Spielerin oder einen Spieler der Woche und zeichnen eine Karte zum Teilen.',
+      tr: 'Bir Squad oyun sunucusu topluluğu için web yönetim ve moderasyon paneli, SquadJS üzerine: oyuncular, banlar, canlı olaylar ve verisini sqreader’dan alan, 3D’ye de geçebilen canlı harita. Moderasyon kartı maç tekrarını tam o anda açar, şikâyet de açıldığı maçı getirir. Haftalık raporlar haftanın oyuncusunu seçip paylaşılacak bir kart çizer.',
     },
   },
   {
