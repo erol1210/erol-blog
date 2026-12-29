@@ -3,7 +3,6 @@ title: One helicopter crash counted as six teamkills
 description: Our game server kicks a player after six teamkills in a round. A pilot who crashed with six friends on board reached that number at once. How the plugin now tells a single accident from six shots, and why it warns before it kicks.
 date: 2026-12-26
 tags: [squadjs, moderation, testing]
-draft: true
 ---
 
 I write plugins for a Squad game server. They run inside [SquadJS](https://github.com/Team-Silver-Sphere/SquadJS), which follows the server’s log and its remote console. [Last time](/erol-blog/posts/when-discord-was-unreachable/) I wrote about how they all stopped when Discord did. This one is about a single plugin and a single number.

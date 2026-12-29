@@ -3,7 +3,6 @@ title: Anonimleştirme betiğim bitti dedi, kimlik numaraları hâlâ oradaydı
 description: Bir şirketin dosyalarından isimleri, dosyalar şirketten çıkmadan önce silmesi gereken bir betik, tanımadığı her sütunu tutuyordu. Kimlik numaraları ve maaşlar çıkış kodu 0 ile geçti. Silinecekler listesinin neden yanlış liste olduğu ve aracın artık neyi tuttuğu.
 date: 2026-12-26
 tags: [ff, privacy, python]
-draft: true
 ---
 
 FF, daha önce de yazdığım [nakit tahmin aracı](/erol-blog/tr/posts/walk-forward-not-k-fold/). Şimdiye kadar yalnızca örnek veri gördü. Sıradaki adım küçük işletmelerin gerçek dışa aktarımları: nakit akışları, alacaklar, borçlar ve maaşlar. Bu dosyalarda müşterilerin, tedarikçilerin ve çalışanların adları var, FF’nin ise hiçbirine ihtiyacı yok. Yalnızca iki satırın aynı tarafa ait olduğunu bilmesi yetiyor.

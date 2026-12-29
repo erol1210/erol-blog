@@ -3,7 +3,6 @@ title: Tek bir helikopter kazası altı teamkill sayıldı
 description: Oyun sunucumuz bir rauntta altı teamkill yapan oyuncuyu atıyor. İçinde altı takım arkadaşıyla düşen bir pilot bu sayıya bir anda ulaştı. Eklentinin artık tek bir kazayı altı atıştan nasıl ayırdığı ve neden atmadan önce uyardığı.
 date: 2026-12-26
 tags: [squadjs, moderation, testing]
-draft: true
 ---
 
 Bir Squad oyun sunucusu için eklentiler yazıyorum. Bunlar, sunucunun logunu ve uzak konsolunu takip eden [SquadJS](https://github.com/Team-Silver-Sphere/SquadJS)’in içinde çalışıyor. [Geçen sefer](/erol-blog/tr/posts/when-discord-was-unreachable/) Discord gidince hepsinin nasıl durduğunu yazmıştım. Bu yazı tek bir eklenti ve tek bir sayı hakkında.
