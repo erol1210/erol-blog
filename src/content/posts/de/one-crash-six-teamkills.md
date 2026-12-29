@@ -3,7 +3,6 @@ title: Ein Hubschrauberabsturz zählte als sechs Teamkills
 description: Unser Gameserver wirft Spieler nach sechs Teamkills in einer Runde hinaus. Ein Pilot, der mit sechs Leuten an Bord abstürzte, erreichte diese Zahl auf einen Schlag. Wie das Plugin jetzt einen einzelnen Unfall von sechs Schüssen unterscheidet und warum es vor dem Rauswurf warnt.
 date: 2026-12-26
 tags: [squadjs, moderation, testing]
-draft: true
 ---
 
 Ich schreibe Plugins für einen Squad-Gameserver. Sie laufen in [SquadJS](https://github.com/Team-Silver-Sphere/SquadJS), das dem Log und der Fernkonsole des Servers folgt. [Letztes Mal](/erol-blog/de/posts/when-discord-was-unreachable/) habe ich darüber geschrieben, wie sie alle stehen blieben, als Discord ausfiel. Hier geht es um ein einzelnes Plugin und eine einzelne Zahl.

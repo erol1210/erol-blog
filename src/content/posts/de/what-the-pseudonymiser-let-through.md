@@ -3,7 +3,6 @@ title: Mein Pseudonymisierer meldete Erfolg, und die Ausweisnummern waren noch d
 description: Ein Skript, das Namen aus den Dateien einer Firma entfernen soll, bevor sie die Firma verlassen, behielt jede Spalte, die es nicht kannte. Ausweisnummern und Gehälter kamen mit Exit-Code 0 durch. Warum eine Liste dessen, was weg muss, die falsche Liste war, und was das Werkzeug jetzt behält.
 date: 2026-12-26
 tags: [ff, privacy, python]
-draft: true
 ---
 
 FF ist das [Werkzeug für Liquiditätsprognosen](/erol-blog/de/posts/walk-forward-not-k-fold/), über das ich hier schon geschrieben habe. Bisher hat es nur Beispieldaten gesehen. Der nächste Schritt sind echte Exporte kleiner Unternehmen: Zahlungsströme, Forderungen, Verbindlichkeiten und Löhne. In diesen Dateien stehen die Namen von Kunden, Lieferanten und Beschäftigten, und FF braucht keinen davon. Es muss nur wissen, dass zwei Zeilen zur selben Partei gehören.

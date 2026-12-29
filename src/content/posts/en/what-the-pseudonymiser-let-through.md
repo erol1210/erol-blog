@@ -3,7 +3,6 @@ title: My pseudonymiser said it was done, and the ID numbers were still there
 description: A script meant to strip names from a company’s files before they leave the company kept every column it didn’t recognise. ID numbers and salaries passed with exit code 0. Why a list of what to remove was the wrong list, and what the tool keeps now.
 date: 2026-12-26
 tags: [ff, privacy, python]
-draft: true
 ---
 
 FF is the [cash forecasting tool](/erol-blog/posts/walk-forward-not-k-fold/) I have written about before. So far it has only seen sample data. The next step is real exports from small businesses: cash flows, receivables, payables and payroll. Those files hold the names of customers, suppliers and employees, and FF doesn’t need any of them. It only needs to know that two rows belong to the same party.
